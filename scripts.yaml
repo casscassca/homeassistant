@@ -149,6 +149,8 @@ notify_security_snapshot:
       data:
         clickAction: "{{ view_path }}"
         image: /local/snapshots/{{ snapshot_name }}.jpg
+        ttl: 0
+        priority: high
       message: "{{ message }}"
       title: "{{ title }}"
   - action: notify.mobile_app_jason_s_iphone

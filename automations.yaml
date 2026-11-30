@@ -3,8 +3,8 @@
     data:
       camera_id: camera.backyard
       snapshot_prefix: backyard
-      title: Person Spotted - Backyard
-      message: Someone was seen on the backyard camera
+      title: Person seen in Backyard
+      message: Person detected in the backyard
       view_path: /security-view/backyard
   alias: Frigate Backyard - Person Detected
   conditions:
@@ -28,7 +28,7 @@
   id: '1782569285600'
   mode: single
   triggers:
-  - entity_id: binary_sensor.backyard_person_occupancy
+  - entity_id: binary_sensor.backyard_zone_person_occupancy
     to: 'on'
     trigger: state
 - actions:
@@ -36,8 +36,8 @@
     data:
       camera_id: camera.frontyard_driveway
       snapshot_prefix: driveway
-      title: Person Spotted - Driveway
-      message: Someone was seen on the driveway camera
+      title: Person seen in Driveway
+      message: Person detected in the driveway
       view_path: /security-view/driveway
   alias: Frigate Driveway - Person Detected
   conditions:
@@ -61,7 +61,7 @@
   id: '1782569302342'
   mode: single
   triggers:
-  - entity_id: binary_sensor.frontyard_driveway_person_occupancy
+  - entity_id: binary_sensor.driveway_zone_person_occupancy
     to: 'on'
     trigger: state
 - actions:
@@ -69,8 +69,8 @@
     data:
       camera_id: camera.frontyard
       snapshot_prefix: front_yard
-      title: Person Spotted - Front Yard
-      message: Someone was seen on the front yard camera
+      title: Person seen in Frontyard
+      message: Person detected in the front yard
       view_path: /security-view/frontyard
   alias: Frigate Frontyard - Person Detected
   conditions:
@@ -94,7 +94,7 @@
   id: '1782569371087'
   mode: single
   triggers:
-  - entity_id: binary_sensor.frontyard_person_occupancy
+  - entity_id: binary_sensor.frontyard_zone_person_occupancy
     to: 'on'
     trigger: state
 - actions:
@@ -102,8 +102,8 @@
     data:
       camera_id: camera.backyard_bins
       snapshot_prefix: gate_bins
-      title: Person Spotted - Gate & Bins
-      message: Someone was seen at the gate & bins camera
+      title: Person seen at Gate & Bins
+      message: Person detected at the gate & bins
       view_path: /security-view/bins
   alias: Frigate Gate & Bins - Person Detected
   conditions:
@@ -135,8 +135,8 @@
     data:
       camera_id: camera.patio
       snapshot_prefix: patio
-      title: Person Spotted - Patio
-      message: Someone was seen on the patio camera
+      title: Person seen on Patio
+      message: Person detected on the patio
       view_path: /security-view/patio
   alias: Frigate Patio - Person Detected
   conditions:
@@ -160,7 +160,7 @@
   id: '1782569851032'
   mode: single
   triggers:
-  - entity_id: binary_sensor.patio_person_occupancy
+  - entity_id: binary_sensor.patio_zone_person_occupancy
     to: 'on'
     trigger: state
 - actions:
@@ -215,7 +215,14 @@
     data:
       camera_id: camera.frontyard_doorbell
       snapshot_prefix: front_door
-      title: Front Door - {{ trigger.to_state.name if 'to_state' in trigger else 'Activity' }}
+      title: >-
+        {% set labels = {
+          'binary_sensor.frontyard_door_person': 'Person',
+          'binary_sensor.frontyard_door_vehicle': 'Vehicle',
+          'binary_sensor.frontyard_door_visitor': 'Visitor',
+          'binary_sensor.frontyard_door_pet': 'Pet'
+        } %}
+        {{ labels.get(trigger.entity_id if trigger is defined else '', 'Activity') }} seen at Front Door
       message: Detected at the front door.
       view_path: /security-view/doorbell
   max_exceeded: silent
