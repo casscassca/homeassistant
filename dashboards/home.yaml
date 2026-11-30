@@ -94,6 +94,12 @@ views:
               - condition: state
                 entity: binary_sensor.dining_room_feeder_wet_food_food_status
                 state: "on"
+              - condition: state
+                entity: binary_sensor.flume_sensor_home_leak_detected
+                state: "on"
+              - condition: state
+                entity: binary_sensor.flume_sensor_home_high_flow
+                state: "on"
         cards:
           - type: heading
             heading: Needs attention
@@ -214,6 +220,22 @@ views:
             visibility:
               - condition: state
                 entity: binary_sensor.dining_room_feeder_wet_food_food_status
+                state: "on"
+          - type: tile
+            entity: binary_sensor.flume_sensor_home_leak_detected
+            name: Water leak
+            color: red
+            visibility:
+              - condition: state
+                entity: binary_sensor.flume_sensor_home_leak_detected
+                state: "on"
+          - type: tile
+            entity: binary_sensor.flume_sensor_home_high_flow
+            name: High water flow
+            color: red
+            visibility:
+              - condition: state
+                entity: binary_sensor.flume_sensor_home_high_flow
                 state: "on"
 
       - type: grid
@@ -578,6 +600,36 @@ views:
             tap_action:
               action: navigate
               navigation_path: /energy
+          - type: tile
+            entity: sensor.flume_sensor_home_current_day
+            name: Water today
+            color: state
+            tap_action:
+              action: navigate
+              navigation_path: /energy
+          - type: tile
+            entity: sensor.gas_meter_reading
+            name: Gas meter
+            color: state
+            tap_action:
+              action: navigate
+              navigation_path: /energy
+          - type: tile
+            entity: binary_sensor.flume_sensor_home_leak_detected
+            name: Water leak
+            color: red
+            visibility:
+              - condition: state
+                entity: binary_sensor.flume_sensor_home_leak_detected
+                state: "on"
+          - type: tile
+            entity: binary_sensor.flume_sensor_home_high_flow
+            name: High water flow
+            color: red
+            visibility:
+              - condition: state
+                entity: binary_sensor.flume_sensor_home_high_flow
+                state: "on"
 
       - type: grid
         column_span: 1
