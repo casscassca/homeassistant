@@ -9,3 +9,15 @@ finley_home_charging_energy_this_month:
   name: Finley home charging energy this month
   unique_id: finley_home_charging_energy_this_month
   cycle: monthly
+
+gas_today:
+  source: sensor.gas_meter_reading
+  name: Gas today
+  unique_id: gas_today
+  cycle: daily
+
+gas_this_month:
+  source: sensor.gas_meter_reading
+  name: Gas this month
+  unique_id: gas_this_month
+  cycle: monthly

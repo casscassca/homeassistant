@@ -608,8 +608,8 @@ views:
               action: navigate
               navigation_path: /energy
           - type: tile
-            entity: sensor.gas_meter_reading
-            name: Gas meter
+            entity: sensor.gas_today
+            name: Gas today
             color: state
             tap_action:
               action: navigate
