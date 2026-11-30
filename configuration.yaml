@@ -53,12 +53,6 @@ lovelace:
       icon: mdi:home
       show_in_sidebar: true
       filename: dashboards/home.yaml
-    front-yard-view:
-      mode: yaml
-      title: Front Yard
-      icon: mdi:grass
-      show_in_sidebar: false
-      filename: dashboards/front-yard.yaml
     map-view:
       mode: yaml
       title: Map

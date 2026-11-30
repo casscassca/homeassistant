@@ -67,7 +67,7 @@
       snapshot_prefix: front_yard
       title: Person Spotted - Front Yard
       message: Someone was seen on the front yard camera
-      view_path: /front-yard-view/default_view
+      view_path: /
   alias: Frigate Frontyard - Person Detected
   conditions:
   - condition: not
@@ -207,7 +207,7 @@
       snapshot_prefix: front_door
       title: Front Door - {{ trigger.to_state.name if 'to_state' in trigger else 'Activity' }}
       message: Detected at the front door.
-      view_path: /front-yard-view/default_view
+      view_path: /
   max_exceeded: silent
   mode: single
 - id: petlibro_cleaning_reset_after_sweepy
