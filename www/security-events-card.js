@@ -1,6 +1,7 @@
 (() => {
   const DEFAULT_LIMIT = 8;
   const DEFAULT_HOURS = 24;
+  const DEFAULT_LATEST_HOURS = 168;
   const DEFAULT_INSTANCE = "frigate";
 
   const labelTitle = (label) =>
@@ -71,6 +72,16 @@
         .meta { min-width: 0; flex: 1; }
         .label { font-weight: 600; color: var(--primary-text-color); line-height: 1.2; }
         .time { color: var(--secondary-text-color); font-size: 0.85em; margin-top: 4px; }
+        .hero { display: block; cursor: pointer; }
+        .hero:hover, .hero:focus { background: var(--secondary-background-color, rgba(0,0,0,.06)); outline: none; }
+        .hero-thumb {
+          aspect-ratio: 16 / 9; object-fit: cover; width: 100%;
+          display: block; background: #111;
+        }
+        .hero-caption {
+          padding: 10px 12px; font-weight: 600;
+          color: var(--primary-text-color); line-height: 1.2;
+        }
         .empty, .error {
           padding: 16px 12px; color: var(--secondary-text-color);
         }
@@ -111,7 +122,8 @@
     async _refresh() {
       if (!this._hass || this._loading) return;
       this._loading = true;
-      const hours = this._config.hours || DEFAULT_HOURS;
+      const latest = this._config.mode === "latest";
+      const hours = this._config.hours || (latest ? DEFAULT_LATEST_HOURS : DEFAULT_HOURS);
       const after = Math.floor(Date.now() / 1000) - hours * 3600;
       try {
         let result = await this._hass.connection.sendMessagePromise({
@@ -119,7 +131,7 @@
           instance_id: this._config.instance_id || DEFAULT_INSTANCE,
           cameras: [this._config.camera],
           has_clip: true,
-          limit: this._config.limit || DEFAULT_LIMIT,
+          limit: latest ? 1 : (this._config.limit || DEFAULT_LIMIT),
           after,
         });
         if (typeof result === "string") {
@@ -141,14 +153,20 @@
     }
 
     _draw() {
-      const limit = this._config.limit || DEFAULT_LIMIT;
+      const latest = this._config.mode === "latest";
+      const limit = latest ? 1 : (this._config.limit || DEFAULT_LIMIT);
       if (this._error) {
         this._list.innerHTML = `<div class="error">${this._error}</div>`;
         return;
       }
       const events = this._events.slice(0, limit);
       if (!events.length) {
-        this._list.innerHTML = `<div class="empty">No event clips yet</div>`;
+        const empty = latest ? "No event snapshot yet" : "No event clips yet";
+        this._list.innerHTML = `<div class="empty">${empty}</div>`;
+        return;
+      }
+      if (latest) {
+        this._drawLatest(events[0]);
         return;
       }
       this._list.innerHTML = "";
@@ -176,6 +194,32 @@
         });
         this._list.appendChild(row);
       }
+    }
+
+    _drawLatest(ev) {
+      this._list.innerHTML = "";
+      const hero = document.createElement("div");
+      hero.className = "hero";
+      hero.tabIndex = 0;
+      hero.setAttribute("role", "button");
+      const img = document.createElement("img");
+      img.className = "hero-thumb";
+      img.alt = labelTitle(ev.label);
+      img.src = this._url(`/api/frigate/notifications/${ev.id}/thumbnail.jpg`);
+      const caption = document.createElement("div");
+      caption.className = "hero-caption";
+      caption.textContent = `${labelTitle(ev.label)} · ${formatTime(ev.start_time)}`;
+      hero.appendChild(img);
+      hero.appendChild(caption);
+      const open = () => this._play(ev);
+      hero.addEventListener("click", open);
+      hero.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+      this._list.appendChild(hero);
     }
 
     _play(ev) {
