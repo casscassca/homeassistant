@@ -13,11 +13,13 @@
     - condition: state
       entity_id: person.cass
       state: home
+  - condition: not
+    conditions:
     - condition: state
       entity_id: person.jason
       state: home
   - condition: state
-    entity_id: input_boolean.vacation_mode
+    entity_id: input_boolean.guests_over
     state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
@@ -44,11 +46,13 @@
     - condition: state
       entity_id: person.cass
       state: home
+  - condition: not
+    conditions:
     - condition: state
       entity_id: person.jason
       state: home
   - condition: state
-    entity_id: input_boolean.vacation_mode
+    entity_id: input_boolean.guests_over
     state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
@@ -75,11 +79,13 @@
     - condition: state
       entity_id: person.cass
       state: home
+  - condition: not
+    conditions:
     - condition: state
       entity_id: person.jason
       state: home
   - condition: state
-    entity_id: input_boolean.vacation_mode
+    entity_id: input_boolean.guests_over
     state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
@@ -106,11 +112,13 @@
     - condition: state
       entity_id: person.cass
       state: home
+  - condition: not
+    conditions:
     - condition: state
       entity_id: person.jason
       state: home
   - condition: state
-    entity_id: input_boolean.vacation_mode
+    entity_id: input_boolean.guests_over
     state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
@@ -137,11 +145,13 @@
     - condition: state
       entity_id: person.cass
       state: home
+  - condition: not
+    conditions:
     - condition: state
       entity_id: person.jason
       state: home
   - condition: state
-    entity_id: input_boolean.vacation_mode
+    entity_id: input_boolean.guests_over
     state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
@@ -192,8 +202,8 @@
     trigger: state
   conditions:
   - condition: template
-    value_template: '{{ (as_timestamp(now()) - as_timestamp(states.binary_sensor.entry_front_contact.last_changed))
-      > 30 }}'
+    value_template: "{{ states('binary_sensor.entry_front_contact') == 'off' and (as_timestamp(now())
+      - as_timestamp(states.binary_sensor.entry_front_contact.last_changed)) > 120 }}"
   - condition: template
     value_template: '{{ (as_timestamp(now()) - as_timestamp(states.cover.garage_door.last_changed))
       > 120 }}'
