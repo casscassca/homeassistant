@@ -5,7 +5,7 @@
       snapshot_prefix: backyard
       title: Person Spotted - Backyard
       message: Someone was seen on the backyard camera
-      view_path: /
+      view_path: /security-view/backyard
   alias: Frigate Backyard - Person Detected
   conditions:
   - condition: not
@@ -36,7 +36,7 @@
       snapshot_prefix: driveway
       title: Person Spotted - Driveway
       message: Someone was seen on the driveway camera
-      view_path: /
+      view_path: /security-view/driveway
   alias: Frigate Driveway - Person Detected
   conditions:
   - condition: not
@@ -67,7 +67,7 @@
       snapshot_prefix: front_yard
       title: Person Spotted - Front Yard
       message: Someone was seen on the front yard camera
-      view_path: /
+      view_path: /security-view/frontyard
   alias: Frigate Frontyard - Person Detected
   conditions:
   - condition: not
@@ -98,7 +98,7 @@
       snapshot_prefix: gate_bins
       title: Person Spotted - Gate & Bins
       message: Someone was seen at the gate & bins camera
-      view_path: /
+      view_path: /security-view/bins
   alias: Frigate Gate & Bins - Person Detected
   conditions:
   - condition: not
@@ -129,7 +129,7 @@
       snapshot_prefix: patio
       title: Person Spotted - Patio
       message: Someone was seen on the patio camera
-      view_path: /
+      view_path: /security-view/patio
   alias: Frigate Patio - Person Detected
   conditions:
   - condition: not
@@ -207,7 +207,7 @@
       snapshot_prefix: front_door
       title: Front Door - {{ trigger.to_state.name if 'to_state' in trigger else 'Activity' }}
       message: Detected at the front door.
-      view_path: /
+      view_path: /security-view/doorbell
   max_exceeded: silent
   mode: single
 - id: petlibro_cleaning_reset_after_sweepy
