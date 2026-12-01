@@ -340,35 +340,46 @@ views:
                 state_content: temperature
           - type: clock
             clock_style: digital
-            clock_size: small
+            clock_size: medium
             time_format: "12"
             time_zone: America/Chicago
             no_background: true
             grid_options:
               columns: 6
-              rows: 1
+              rows: 3
           - type: weather-forecast
             entity: weather.forecast_home
             name: Outside
             forecast_type: daily
             show_current: true
-            show_forecast: true
-            secondary_info_attribute: humidity
+            show_forecast: false
             grid_options:
               columns: 6
-              rows: auto
-          - type: thermostat
+              rows: 3
+          - type: tile
             entity: climate.family_room
             name: Living room
+            state_content:
+              - state
+              - current_temperature
+            features:
+              - type: target-temperature
+              - type: climate-hvac-modes
             grid_options:
               columns: 6
-              rows: 5
-          - type: thermostat
+              rows: 3
+          - type: tile
             entity: climate.landing
             name: Landing
+            state_content:
+              - state
+              - current_temperature
+            features:
+              - type: target-temperature
+              - type: climate-hvac-modes
             grid_options:
               columns: 6
-              rows: 5
+              rows: 3
 
       - type: grid
         column_span: 1
@@ -415,81 +426,6 @@ views:
             grid_options:
               columns: full
               rows: 6
-
-      - type: grid
-        column_span: 3
-        cards:
-          - type: heading
-            heading: Quick controls
-            heading_style: title
-            icon: mdi:toggle-switch
-          - type: tile
-            entity: scene.smart_bridge_2_good_morning
-            name: Good morning
-            icon: mdi:weather-sunset-up
-            color: amber
-          - type: tile
-            entity: scene.smart_bridge_2_goodnight
-            name: Goodnight
-            icon: mdi:weather-night
-            color: indigo
-          - type: tile
-            entity: scene.smart_bridge_2_movie_time
-            name: Movie time
-            icon: mdi:movie-open
-            color: purple
-          - type: tile
-            entity: cover.garage_door
-            name: Garage
-            color: state
-          - type: tile
-            entity: switch.frontyard_foyer
-            name: Foyer
-            color: amber
-          - type: tile
-            entity: light.living_room_main
-            name: Living room
-            color: amber
-          - type: tile
-            entity: light.kitchen_main
-            name: Kitchen
-            color: amber
-          - type: tile
-            entity: light.kitchen_island
-            name: Island
-            color: amber
-          - type: tile
-            entity: switch.kitchen_under_cabinet
-            name: Under cabinet
-            color: amber
-          - type: tile
-            entity: light.dining_room_main
-            name: Dining
-            color: amber
-          - type: tile
-            entity: light.dining_room_chandelier
-            name: Chandelier
-            color: amber
-          - type: tile
-            entity: switch.patio_main
-            name: Patio
-            color: amber
-          - type: tile
-            entity: input_boolean.patio_privacy
-            name: Patio privacy
-            color: blue
-          - type: tile
-            entity: switch.garage_sconces
-            name: Garage sconces
-            color: amber
-          - type: tile
-            entity: light.bedroom_accent
-            name: Bedroom
-            color: amber
-          - type: tile
-            entity: light.cass_office_main
-            name: Cass's office
-            color: amber
 
       - type: grid
         column_span: 3
