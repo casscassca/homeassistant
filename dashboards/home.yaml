@@ -624,10 +624,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             grid_options:
               columns: 12
               rows: 2
@@ -652,10 +652,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             grid_options:
               columns: 12
               rows: 2
@@ -680,10 +680,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             grid_options:
               columns: 12
               rows: 2
@@ -706,10 +706,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/living_room
+              navigation_path: /home-view/living_room
             grid_options:
               columns: 12
               rows: 2
@@ -751,10 +751,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             grid_options:
               columns: 12
               rows: 2
@@ -779,10 +779,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             grid_options:
               columns: 12
               rows: 2
@@ -807,10 +807,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             grid_options:
               columns: 12
               rows: 2
@@ -833,10 +833,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/kitchen
+              navigation_path: /home-view/kitchen
             grid_options:
               columns: 12
               rows: 2
@@ -878,10 +878,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             grid_options:
               columns: 12
               rows: 2
@@ -906,10 +906,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             grid_options:
               columns: 12
               rows: 2
@@ -934,10 +934,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             grid_options:
               columns: 12
               rows: 2
@@ -960,10 +960,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/dining_room
+              navigation_path: /home-view/dining_room
             grid_options:
               columns: 12
               rows: 2
@@ -1005,10 +1005,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             grid_options:
               columns: 12
               rows: 2
@@ -1033,10 +1033,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             grid_options:
               columns: 12
               rows: 2
@@ -1061,10 +1061,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             grid_options:
               columns: 12
               rows: 2
@@ -1087,10 +1087,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/bedroom
+              navigation_path: /home-view/bedroom
             grid_options:
               columns: 12
               rows: 2
@@ -1132,10 +1132,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             grid_options:
               columns: 12
               rows: 2
@@ -1160,10 +1160,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             grid_options:
               columns: 12
               rows: 2
@@ -1188,10 +1188,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             grid_options:
               columns: 12
               rows: 2
@@ -1214,10 +1214,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/patio
+              navigation_path: /home-view/patio
             grid_options:
               columns: 12
               rows: 2
@@ -1259,10 +1259,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             grid_options:
               columns: 12
               rows: 2
@@ -1287,10 +1287,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             grid_options:
               columns: 12
               rows: 2
@@ -1315,10 +1315,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             grid_options:
               columns: 12
               rows: 2
@@ -1341,10 +1341,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/garage
+              navigation_path: /home-view/garage
             grid_options:
               columns: 12
               rows: 2
@@ -1386,10 +1386,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             grid_options:
               columns: 12
               rows: 2
@@ -1414,10 +1414,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             grid_options:
               columns: 12
               rows: 2
@@ -1442,10 +1442,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             grid_options:
               columns: 12
               rows: 2
@@ -1468,10 +1468,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/entry
+              navigation_path: /home-view/entry
             grid_options:
               columns: 12
               rows: 2
@@ -1513,10 +1513,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             grid_options:
               columns: 12
               rows: 2
@@ -1541,10 +1541,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             grid_options:
               columns: 12
               rows: 2
@@ -1569,10 +1569,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             grid_options:
               columns: 12
               rows: 2
@@ -1595,10 +1595,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/landing
+              navigation_path: /home-view/landing
             grid_options:
               columns: 12
               rows: 2
@@ -1640,10 +1640,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             grid_options:
               columns: 12
               rows: 2
@@ -1668,10 +1668,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             grid_options:
               columns: 12
               rows: 2
@@ -1696,10 +1696,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             grid_options:
               columns: 12
               rows: 2
@@ -1722,10 +1722,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/cass_office
+              navigation_path: /home-view/cass_office
             grid_options:
               columns: 12
               rows: 2
@@ -1767,10 +1767,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             grid_options:
               columns: 12
               rows: 2
@@ -1795,10 +1795,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             grid_options:
               columns: 12
               rows: 2
@@ -1823,10 +1823,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             grid_options:
               columns: 12
               rows: 2
@@ -1849,10 +1849,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/jason_s_office
+              navigation_path: /home-view/jason_s_office
             grid_options:
               columns: 12
               rows: 2
@@ -1894,10 +1894,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             grid_options:
               columns: 12
               rows: 2
@@ -1922,10 +1922,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             grid_options:
               columns: 12
               rows: 2
@@ -1950,10 +1950,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             grid_options:
               columns: 12
               rows: 2
@@ -1976,10 +1976,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/frontyard
+              navigation_path: /home-view/frontyard
             grid_options:
               columns: 12
               rows: 2
@@ -2021,10 +2021,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             grid_options:
               columns: 12
               rows: 2
@@ -2049,10 +2049,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             grid_options:
               columns: 12
               rows: 2
@@ -2077,10 +2077,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             grid_options:
               columns: 12
               rows: 2
@@ -2103,10 +2103,10 @@ views:
               - state
             tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             icon_tap_action:
               action: navigate
-              navigation_path: /config/areas/area/backyard
+              navigation_path: /home-view/backyard
             grid_options:
               columns: 12
               rows: 2
@@ -2139,3 +2139,2612 @@ views:
                           - past due
                           - filthy
                           - no chores
+
+  # Room pages. Tapping a room tile on Home opens its page (back arrow returns to Home).
+  - title: Living Room
+    path: living_room
+    icon: mdi:sofa
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Living Room
+        heading_style: title
+        icon: mdi:sofa
+      - type: tile
+        entity: sensor.living_room_living_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.living_room_living_room_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.living_room_living_room_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.living_room_living_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.living_room_living_room_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.living_room_living_room_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.living_room_living_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.living_room_living_room_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.living_room_living_room_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.living_room_living_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.living_room_living_room_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.living_room_living_room_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.living_room_living_room_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.living_room_living_room_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_living_room
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '9529469e2b14e0557e64bc69' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_living_room
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Lights
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: tile
+        entity: light.living_room_main
+        name: Main light
+        color: state
+        features:
+        - type: light-brightness
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Climate
+        heading_style: title
+        icon: mdi:thermostat
+      - type: tile
+        entity: climate.family_room
+        name: Family room
+        state_content:
+        - state
+        - current_temperature
+        features:
+        - type: target-temperature
+        - type: climate-hvac-modes
+      - type: tile
+        entity: sensor.family_room_temperature
+        name: Temperature
+        color: state
+      - type: tile
+        entity: sensor.family_room_humidity
+        name: Humidity
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Blinds
+        heading_style: title
+        icon: mdi:blinds
+      - type: tile
+        entity: cover.living_room_left_blind
+        name: Left blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.living_room_center_blind
+        name: Center blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.living_room_right_blind
+        name: Right blind
+        color: state
+        features:
+        - type: cover-open-close
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Media
+        heading_style: title
+        icon: mdi:speaker
+      - type: tile
+        entity: media_player.living_room
+        name: Living room speaker
+        color: state
+      - type: tile
+        entity: media_player.frame_tv
+        name: Frame TV
+        color: state
+  - title: Kitchen
+    path: kitchen
+    icon: mdi:silverware-fork-knife
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Kitchen
+        heading_style: title
+        icon: mdi:silverware-fork-knife
+      - type: tile
+        entity: sensor.kitchen_kitchen_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.kitchen_kitchen_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.kitchen_kitchen_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.kitchen_kitchen_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.kitchen_kitchen_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.kitchen_kitchen_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.kitchen_kitchen_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.kitchen_kitchen_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.kitchen_kitchen_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.kitchen_kitchen_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.kitchen_kitchen_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.kitchen_kitchen_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.kitchen_kitchen_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.kitchen_kitchen_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_kitchen
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '48f19622fb35ff8df7c535b8' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_kitchen
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Lights
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: tile
+        entity: light.kitchen_main
+        name: Main light
+        color: state
+        features:
+        - type: light-brightness
+      - type: tile
+        entity: light.kitchen_island
+        name: Island
+        color: state
+        features:
+        - type: light-brightness
+      - type: tile
+        entity: switch.kitchen_under_cabinet
+        name: Under cabinet
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Media
+        heading_style: title
+        icon: mdi:speaker
+      - type: tile
+        entity: media_player.kitchen
+        name: Kitchen speaker
+        color: state
+  - title: Dining Room
+    path: dining_room
+    icon: mdi:table-furniture
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Dining Room
+        heading_style: title
+        icon: mdi:table-furniture
+      - type: tile
+        entity: sensor.dining_room_dining_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.dining_room_dining_room_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.dining_room_dining_room_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.dining_room_dining_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.dining_room_dining_room_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.dining_room_dining_room_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.dining_room_dining_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.dining_room_dining_room_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.dining_room_dining_room_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.dining_room_dining_room_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.dining_room_dining_room_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.dining_room_dining_room_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.dining_room_dining_room_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.dining_room_dining_room_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_dining_room
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '9133853b4cbb64efedb071b3' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_dining_room
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Lights
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: tile
+        entity: light.dining_room_chandelier
+        name: Chandelier
+        color: state
+        features:
+        - type: light-brightness
+      - type: tile
+        entity: light.dining_room_main
+        name: Main light
+        color: state
+        features:
+        - type: light-brightness
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Blinds
+        heading_style: title
+        icon: mdi:blinds
+      - type: tile
+        entity: cover.dining_main_top_blind
+        name: Top blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.dining_main_bottom_blind
+        name: Bottom blind
+        color: state
+        features:
+        - type: cover-open-close
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Feeders
+        heading_style: title
+        icon: mdi:cat
+      - type: tile
+        entity: binary_sensor.dining_room_feeder_dry_food_food_status
+        name: Dry food
+        color: state
+      - type: tile
+        entity: binary_sensor.dining_room_feeder_wet_food_food_status
+        name: Wet food
+        color: state
+      - type: tile
+        entity: sensor.dining_room_feeder_dry_food_next_feed_time
+        name: Next dry meal
+      - type: tile
+        entity: sensor.dining_room_feeder_dry_food_desiccant_remaining_days
+        name: Desiccant days
+        color: state
+      - type: tile
+        entity: sensor.dining_room_feeder_wet_food_remaining_cleaning_days
+        name: Wet food clean in
+        color: state
+  - title: Bedroom
+    path: bedroom
+    icon: mdi:bed
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Bedroom
+        heading_style: title
+        icon: mdi:bed
+      - type: tile
+        entity: sensor.master_bedroom_master_bedroom_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.master_bedroom_master_bedroom_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.master_bedroom_master_bedroom_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.master_bedroom_master_bedroom_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.master_bedroom_master_bedroom_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.master_bedroom_master_bedroom_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.master_bedroom_master_bedroom_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.master_bedroom_master_bedroom_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.master_bedroom_master_bedroom_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.master_bedroom_master_bedroom_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.master_bedroom_master_bedroom_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.master_bedroom_master_bedroom_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.master_bedroom_master_bedroom_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.master_bedroom_master_bedroom_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_bedroom
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = 'b9a4bbf00ca7412f4c78635e' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_bedroom
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Lights
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: tile
+        entity: light.bedroom_accent
+        name: Accent
+        color: state
+        features:
+        - type: light-brightness
+      - type: tile
+        entity: light.bedroom_cass_bedside
+        name: Cass's bedside
+        color: state
+        features:
+        - type: light-brightness
+      - type: tile
+        entity: light.bedroom_jason_bedside
+        name: Jason's bedside
+        color: state
+        features:
+        - type: light-brightness
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Blinds
+        heading_style: title
+        icon: mdi:blinds
+      - type: tile
+        entity: cover.bedroom_left_blind
+        name: Left blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.bedroom_center_blind
+        name: Center blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.bedroom_right_blind
+        name: Right blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.bedroom_side_top_blind
+        name: Side top blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.bedroom_side_bottom_blind
+        name: Side bottom blind
+        color: state
+        features:
+        - type: cover-open-close
+  - title: Patio
+    path: patio
+    icon: mdi:table-chair
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Patio
+        heading_style: title
+        icon: mdi:table-chair
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.yard_patio_yard_patio_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.yard_patio_yard_patio_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_patio
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_patio
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Lights
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: tile
+        entity: switch.patio_main
+        name: Patio lights
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Door and media
+        heading_style: title
+        icon: mdi:door
+      - type: tile
+        entity: binary_sensor.patio_door_contact
+        name: Patio door
+        color: state
+      - type: tile
+        entity: media_player.patio
+        name: Patio speaker
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Camera
+        heading_style: title
+        icon: mdi:cctv
+      - type: picture-entity
+        entity: camera.patio
+        name: Patio
+        show_state: false
+        show_name: true
+        camera_image: camera.patio
+        camera_view: auto
+        aspect_ratio: '16:9'
+        fit_mode: cover
+  - title: Frontyard
+    path: frontyard
+    icon: mdi:home-variant
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Frontyard
+        heading_style: title
+        icon: mdi:home-variant
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.yard_patio_yard_patio_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.yard_patio_yard_patio_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_frontyard
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_frontyard
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Lights
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: tile
+        entity: switch.frontyard_foyer
+        name: Foyer
+        color: state
+      - type: tile
+        entity: switch.garage_sconces
+        name: Garage sconces
+        color: state
+      - type: tile
+        entity: light.frontyard_reolink_floodlight
+        name: Front floodlight
+        color: state
+      - type: tile
+        entity: light.frontyard_driveway_reolink_floodlight
+        name: Driveway floodlight
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Sprinklers
+        heading_style: title
+        icon: mdi:sprinkler
+      - type: tile
+        entity: valve.zone_1
+        name: Zone 1
+        color: state
+      - type: tile
+        entity: valve.zone_2
+        name: Zone 2
+        color: state
+      - type: tile
+        entity: valve.zone_3
+        name: Zone 3
+        color: state
+      - type: tile
+        entity: valve.zone_4
+        name: Zone 4
+        color: state
+      - type: tile
+        entity: valve.zone_5
+        name: Zone 5
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Cameras
+        heading_style: title
+        icon: mdi:cctv
+      - type: picture-entity
+        entity: camera.frontyard
+        name: Frontyard
+        show_state: false
+        show_name: true
+        camera_image: camera.frontyard
+        camera_view: auto
+        aspect_ratio: '16:9'
+        fit_mode: cover
+      - type: picture-entity
+        entity: camera.frontyard_driveway
+        name: Driveway
+        show_state: false
+        show_name: true
+        camera_image: camera.frontyard_driveway
+        camera_view: auto
+        aspect_ratio: '16:9'
+        fit_mode: cover
+      - type: picture-entity
+        entity: camera.frontyard_doorbell
+        name: Doorbell
+        show_state: false
+        show_name: true
+        camera_image: camera.frontyard_doorbell
+        camera_view: auto
+        aspect_ratio: '16:9'
+        fit_mode: cover
+  - title: Backyard
+    path: backyard
+    icon: mdi:flower
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Backyard
+        heading_style: title
+        icon: mdi:flower
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.yard_patio_yard_patio_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.yard_patio_yard_patio_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.yard_patio_yard_patio_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.yard_patio_yard_patio_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_backyard
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_backyard
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Sprinklers
+        heading_style: title
+        icon: mdi:sprinkler
+      - type: tile
+        entity: valve.zone_6
+        name: Zone 6
+        color: state
+      - type: tile
+        entity: valve.zone_7
+        name: Zone 7
+        color: state
+      - type: tile
+        entity: valve.zone_8
+        name: Zone 8
+        color: state
+      - type: tile
+        entity: valve.zone_9
+        name: Zone 9
+        color: state
+      - type: tile
+        entity: valve.zone_10
+        name: Zone 10
+        color: state
+      - type: tile
+        entity: valve.zone_11
+        name: Zone 11
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Camera
+        heading_style: title
+        icon: mdi:cctv
+      - type: picture-entity
+        entity: camera.backyard
+        name: Backyard
+        show_state: false
+        show_name: true
+        camera_image: camera.backyard
+        camera_view: auto
+        aspect_ratio: '16:9'
+        fit_mode: cover
+  - title: Garage
+    path: garage
+    icon: mdi:garage
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Garage
+        heading_style: title
+        icon: mdi:garage
+      - type: tile
+        entity: sensor.garage_garage_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.garage_garage_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.garage_garage_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.garage_garage_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.garage_garage_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.garage_garage_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.garage_garage_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.garage_garage_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.garage_garage_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.garage_garage_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.garage_garage_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.garage_garage_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.garage_garage_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.garage_garage_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_garage
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '9b8b1ad1cf9f1f8aacf59e57' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_garage
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Garage
+        heading_style: title
+        icon: mdi:garage
+      - type: tile
+        entity: cover.garage_door
+        name: Garage door
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: light.ratgdo_light
+        name: Garage light
+        color: state
+      - type: tile
+        entity: binary_sensor.garage_inside_contact
+        name: Inside door
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Car
+        heading_style: title
+        icon: mdi:car-electric
+      - type: tile
+        entity: sensor.finley_battery_level
+        name: Finley charge
+        color: state
+  - title: Entry
+    path: entry
+    icon: mdi:door
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Entry
+        heading_style: title
+        icon: mdi:door
+      - type: tile
+        entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_entry
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '44fb0a605b29ffa25f10a246' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_entry
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Door
+        heading_style: title
+        icon: mdi:door
+      - type: tile
+        entity: binary_sensor.entry_front_contact
+        name: Front door
+        color: state
+  - title: Landing
+    path: landing
+    icon: mdi:stairs
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Landing
+        heading_style: title
+        icon: mdi:stairs
+      - type: tile
+        entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_landing
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '6de8b4df7538c66fa3d8a1b7' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_landing
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Climate
+        heading_style: title
+        icon: mdi:thermostat
+      - type: tile
+        entity: climate.landing
+        name: Landing
+        state_content:
+        - state
+        - current_temperature
+        features:
+        - type: target-temperature
+        - type: climate-hvac-modes
+      - type: tile
+        entity: sensor.landing_temperature
+        name: Temperature
+        color: state
+      - type: tile
+        entity: sensor.landing_humidity
+        name: Humidity
+        color: state
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Blinds
+        heading_style: title
+        icon: mdi:blinds
+      - type: tile
+        entity: cover.landing_wide_blind
+        name: Wide blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.landing_big_top_blind
+        name: Big top blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.landing_big_bottom_blind
+        name: Big bottom blind
+        color: state
+        features:
+        - type: cover-open-close
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Media
+        heading_style: title
+        icon: mdi:speaker
+      - type: tile
+        entity: media_player.landing
+        name: Landing speaker
+        color: state
+  - title: Cass's Office
+    path: cass_office
+    icon: mdi:desk
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Cass's Office
+        heading_style: title
+        icon: mdi:desk
+      - type: tile
+        entity: sensor.cass_office_cass_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.cass_office_cass_office_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.cass_office_cass_office_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.cass_office_cass_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.cass_office_cass_office_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.cass_office_cass_office_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.cass_office_cass_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.cass_office_cass_office_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.cass_office_cass_office_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.cass_office_cass_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.cass_office_cass_office_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.cass_office_cass_office_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.cass_office_cass_office_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.cass_office_cass_office_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_cass_office
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '9b6b87ac0bfdad150e63b022' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_cass_office
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Lights
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: tile
+        entity: light.cass_office_main
+        name: Main light
+        color: state
+        features:
+        - type: light-brightness
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Blinds
+        heading_style: title
+        icon: mdi:blinds
+      - type: tile
+        entity: cover.cass_office_left_top_blind
+        name: Left top blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.cass_office_left_bottom_blind
+        name: Left bottom blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.cass_office_right_top_blind
+        name: Right top blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.cass_office_right_bottom_blind
+        name: Right bottom blind
+        color: state
+        features:
+        - type: cover-open-close
+  - title: Jason's Office
+    path: jason_s_office
+    icon: mdi:desk
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Jason's Office
+        heading_style: title
+        icon: mdi:desk
+      - type: tile
+        entity: sensor.jason_s_office_jason_s_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: green
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.jason_s_office_jason_s_office_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.jason_s_office_jason_s_office_cleanliness
+          attribute: dirt_word
+          state:
+          - clean
+          - getting there
+      - type: tile
+        entity: sensor.jason_s_office_jason_s_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: amber
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.jason_s_office_jason_s_office_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.jason_s_office_jason_s_office_cleanliness
+          attribute: dirt_word
+          state:
+          - due
+          - past due
+      - type: tile
+        entity: sensor.jason_s_office_jason_s_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        color: red
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: state
+          entity: sensor.jason_s_office_jason_s_office_cleanliness
+          state_not:
+          - unavailable
+          - unknown
+        - condition: state
+          entity: sensor.jason_s_office_jason_s_office_cleanliness
+          attribute: dirt_word
+          state:
+          - filthy
+      - type: tile
+        entity: sensor.jason_s_office_jason_s_office_cleanliness
+        name: Cleanliness
+        icon: mdi:broom
+        state_content:
+        - state
+        grid_options:
+          columns: 6
+          rows: 2
+        visibility:
+        - condition: or
+          conditions:
+          - condition: state
+            entity: sensor.jason_s_office_jason_s_office_cleanliness
+            state:
+            - unavailable
+            - unknown
+          - condition: state
+            entity: sensor.jason_s_office_jason_s_office_cleanliness
+            attribute: dirt_word
+            state: no chores
+          - condition: and
+            conditions:
+            - condition: state
+              entity: sensor.jason_s_office_jason_s_office_cleanliness
+              state_not:
+              - unavailable
+              - unknown
+            - condition: state
+              entity: sensor.jason_s_office_jason_s_office_cleanliness
+              attribute: dirt_word
+              state_not:
+              - clean
+              - getting there
+              - due
+              - past due
+              - filthy
+              - no chores
+      - type: tile
+        entity: input_boolean.show_chores_jason_s_office
+        name: Chores
+        icon: mdi:broom
+        color: state
+        state_content:
+        - state
+        tap_action:
+          action: toggle
+        icon_tap_action:
+          action: toggle
+        grid_options:
+          columns: 6
+          rows: 2
+      - type: markdown
+        content: |-
+          {%- set rid = '650885ae439c398614eea08b' -%}
+          {%- set ns = namespace(rows=[], due=0) -%}
+          {%- for s in states.sensor if s.attributes.room_id == rid
+              and s.attributes.display_name is defined
+              and not s.entity_id.endswith(('_last_done', '_cleanliness'))
+              and s.state not in ['unavailable', 'unknown'] -%}
+            {%- set dd = s.attributes.due_date -%}
+            {%- set d = (dd | as_datetime) if dd else none -%}
+            {%- if s.attributes.overdue -%}
+              {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif s.attributes.due_today -%}
+              {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
+            {%- elif d -%}
+              {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
+            {%- else -%}
+              {%- set lab = 'not scheduled' -%}
+            {%- endif -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+          {%- endfor -%}
+          {%- if ns.rows | count == 0 -%}
+          No chores for this room.
+          {%- else -%}
+          **{{ ns.due }} due or overdue** of {{ ns.rows | count }}
+
+          {% for r in ns.rows | sort(attribute='0', reverse=true) -%}
+          - {{ r[1] }}: {{ r[2] }}
+          {% endfor %}
+          {%- endif -%}
+        grid_options:
+          columns: 12
+        visibility:
+        - condition: state
+          entity: input_boolean.show_chores_jason_s_office
+          state: 'on'
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Blinds
+        heading_style: title
+        icon: mdi:blinds
+      - type: tile
+        entity: cover.jason_office_main_top_blind
+        name: Top blind
+        color: state
+        features:
+        - type: cover-open-close
+      - type: tile
+        entity: cover.jason_office_main_bottom_blind
+        name: Bottom blind
+        color: state
+        features:
+        - type: cover-open-close
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Contacts
+        heading_style: title
+        icon: mdi:window-closed-variant
+      - type: tile
+        entity: binary_sensor.jason_office_left_contact
+        name: Left contact
+        color: state
+      - type: tile
+        entity: binary_sensor.jason_office_right_contact
+        name: Right contact
+        color: state

@@ -37,6 +37,43 @@ input_boolean:
   patio_privacy:
     name: Patio privacy
     icon: mdi:eye-off
+  # One per room page. Shows or hides that page's chore list. Off by default.
+  show_chores_living_room:
+    name: Show chores Living Room
+    icon: mdi:broom
+  show_chores_kitchen:
+    name: Show chores Kitchen
+    icon: mdi:broom
+  show_chores_dining_room:
+    name: Show chores Dining Room
+    icon: mdi:broom
+  show_chores_bedroom:
+    name: Show chores Bedroom
+    icon: mdi:broom
+  show_chores_patio:
+    name: Show chores Patio
+    icon: mdi:broom
+  show_chores_frontyard:
+    name: Show chores Frontyard
+    icon: mdi:broom
+  show_chores_backyard:
+    name: Show chores Backyard
+    icon: mdi:broom
+  show_chores_garage:
+    name: Show chores Garage
+    icon: mdi:broom
+  show_chores_entry:
+    name: Show chores Entry
+    icon: mdi:broom
+  show_chores_landing:
+    name: Show chores Landing
+    icon: mdi:broom
+  show_chores_cass_office:
+    name: Show chores Cass's Office
+    icon: mdi:broom
+  show_chores_jason_s_office:
+    name: Show chores Jason's Office
+    icon: mdi:broom
 
 # Load frontend themes from the themes folder
 frontend:
