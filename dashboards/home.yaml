@@ -2365,22 +2365,22 @@ views:
         content: |
           {%- set rid = '9529469e2b14e0557e64bc69' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -2560,22 +2560,22 @@ views:
         content: |
           {%- set rid = '48f19622fb35ff8df7c535b8' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -2800,22 +2800,22 @@ views:
         content: |
           {%- set rid = '9133853b4cbb64efedb071b3' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -3033,22 +3033,22 @@ views:
         content: |
           {%- set rid = 'b9a4bbf00ca7412f4c78635e' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -3240,22 +3240,22 @@ views:
         content: |
           {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -3513,22 +3513,22 @@ views:
         content: |
           {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -3734,22 +3734,22 @@ views:
         content: |
           {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -3929,22 +3929,22 @@ views:
         content: |
           {%- set rid = '9b8b1ad1cf9f1f8aacf59e57' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -4096,22 +4096,22 @@ views:
         content: |
           {%- set rid = '44fb0a605b29ffa25f10a246' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -4327,22 +4327,22 @@ views:
         content: |
           {%- set rid = '6de8b4df7538c66fa3d8a1b7' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -4537,22 +4537,22 @@ views:
         content: |
           {%- set rid = '9b6b87ac0bfdad150e63b022' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
@@ -4736,22 +4736,22 @@ views:
         content: |
           {%- set rid = '650885ae439c398614eea08b' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
-          {%- for s in states.sensor if s.attributes.room_id == rid
-              and s.attributes.display_name is defined
+          {%- for s in states.sensor if s.attributes.get('room_id') == rid
+              and s.attributes.get('display_name')
               and not s.entity_id.endswith(('_last_done', '_cleanliness'))
               and s.state not in ['unavailable', 'unknown'] -%}
-            {%- set dd = s.attributes.due_date -%}
+            {%- set dd = s.attributes.get('due_date') -%}
             {%- set d = (dd | as_datetime) if dd else none -%}
-            {%- if s.attributes.overdue -%}
+            {%- if s.attributes.get('overdue') -%}
               {%- set lab = '**overdue**' -%}{%- set ns.due = ns.due + 1 -%}
-            {%- elif s.attributes.due_today -%}
+            {%- elif s.attributes.get('due_today') -%}
               {%- set lab = '**due today**' -%}{%- set ns.due = ns.due + 1 -%}
             {%- elif d -%}
               {%- set lab = 'next ' ~ d.strftime('%b %-d') -%}
             {%- else -%}
               {%- set lab = 'not scheduled' -%}
             {%- endif -%}
-            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.display_name, lab]] -%}
+            {%- set ns.rows = ns.rows + [[s.state | float(0), s.attributes.get('display_name'), lab]] -%}
           {%- endfor -%}
           <details>
           <summary>{%- if ns.due > 0 -%}Chores · {{ ns.due }} due{%- else -%}Chores · all clean{%- endif -%}</summary>
