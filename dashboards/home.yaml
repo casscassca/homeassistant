@@ -1,6 +1,6 @@
 # Draft Home dashboard for review. Overview is unchanged.
 # Built-in cards only (sections, badges, heading, tile, thermostat,
-# weather-forecast, clock, map, picture-entity, area). No new HACS cards.
+# weather-forecast, clock, picture-entity). No new HACS cards.
 # Desktop uses up to 3 section columns; phones stack to one column.
 # Camera snapshots (not live streams) open /security-view.
 # Energy tiles open the built-in Energy page at /energy.
@@ -382,52 +382,6 @@ views:
               rows: 3
 
       - type: grid
-        column_span: 1
-        cards:
-          - type: heading
-            heading: People
-            heading_style: title
-            icon: mdi:account-group
-            badges:
-              - type: entity
-                entity: person.cass
-                name: Cass
-                show_state: true
-                state_content:
-                  - name
-                  - state
-                color: state
-              - type: entity
-                entity: person.jason
-                name: Jason
-                show_state: true
-                state_content:
-                  - name
-                  - state
-                color: state
-          - type: tile
-            entity: person.cass
-            name: Cass
-            color: state
-          - type: tile
-            entity: person.jason
-            name: Jason
-            color: state
-          - type: map
-            default_zoom: 12
-            hours_to_show: 16
-            entities:
-              - entity: person.cass
-                name: Cass
-              - entity: person.jason
-                name: Jason
-              - entity: zone.home
-                name: Wayne-o
-            grid_options:
-              columns: full
-              rows: 6
-
-      - type: grid
         column_span: 3
         cards:
           - type: heading
@@ -661,75 +615,1527 @@ views:
             heading: Rooms
             heading_style: title
             icon: mdi:floor-plan
-          - type: area
-            area: living_room
-            display_type: compact
+          - type: tile
+            entity: sensor.living_room_living_room_cleanliness
+            name: Living Room
+            icon: mdi:sofa
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: kitchen
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.living_room_living_room_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.living_room_living_room_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.living_room_living_room_cleanliness
+            name: Living Room
+            icon: mdi:sofa
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: dining_room
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.living_room_living_room_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.living_room_living_room_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.living_room_living_room_cleanliness
+            name: Living Room
+            icon: mdi:sofa
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: bedroom
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.living_room_living_room_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.living_room_living_room_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.living_room_living_room_cleanliness
+            name: Living Room
+            icon: mdi:sofa
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/living_room
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: patio
-            display_type: compact
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.living_room_living_room_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.living_room_living_room_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.living_room_living_room_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.living_room_living_room_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.kitchen_kitchen_cleanliness
+            name: Kitchen
+            icon: mdi:stove
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: garage
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.kitchen_kitchen_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.kitchen_kitchen_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.kitchen_kitchen_cleanliness
+            name: Kitchen
+            icon: mdi:stove
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: entry
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.kitchen_kitchen_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.kitchen_kitchen_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.kitchen_kitchen_cleanliness
+            name: Kitchen
+            icon: mdi:stove
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: landing
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.kitchen_kitchen_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.kitchen_kitchen_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.kitchen_kitchen_cleanliness
+            name: Kitchen
+            icon: mdi:stove
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/kitchen
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: cass_office
-            display_type: compact
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.kitchen_kitchen_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.kitchen_kitchen_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.kitchen_kitchen_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.kitchen_kitchen_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.dining_room_dining_room_cleanliness
+            name: Dining Room
+            icon: mdi:silverware
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: jason_s_office
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.dining_room_dining_room_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.dining_room_dining_room_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.dining_room_dining_room_cleanliness
+            name: Dining Room
+            icon: mdi:silverware
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: frontyard
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.dining_room_dining_room_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.dining_room_dining_room_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.dining_room_dining_room_cleanliness
+            name: Dining Room
+            icon: mdi:silverware
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
             grid_options:
               columns: 12
               rows: 2
-          - type: area
-            area: backyard
-            display_type: compact
+            visibility:
+              - condition: state
+                entity: sensor.dining_room_dining_room_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.dining_room_dining_room_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.dining_room_dining_room_cleanliness
+            name: Dining Room
+            icon: mdi:silverware
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/dining_room
             grid_options:
               columns: 12
               rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.dining_room_dining_room_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.dining_room_dining_room_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.dining_room_dining_room_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.dining_room_dining_room_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.master_bedroom_master_bedroom_cleanliness
+            name: Bedroom
+            icon: mdi:bed
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.master_bedroom_master_bedroom_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.master_bedroom_master_bedroom_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.master_bedroom_master_bedroom_cleanliness
+            name: Bedroom
+            icon: mdi:bed
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.master_bedroom_master_bedroom_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.master_bedroom_master_bedroom_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.master_bedroom_master_bedroom_cleanliness
+            name: Bedroom
+            icon: mdi:bed
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.master_bedroom_master_bedroom_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.master_bedroom_master_bedroom_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.master_bedroom_master_bedroom_cleanliness
+            name: Bedroom
+            icon: mdi:bed
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/bedroom
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.master_bedroom_master_bedroom_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.master_bedroom_master_bedroom_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.master_bedroom_master_bedroom_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.master_bedroom_master_bedroom_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Patio
+            icon: mdi:umbrella-beach
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Patio
+            icon: mdi:umbrella-beach
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Patio
+            icon: mdi:umbrella-beach
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Patio
+            icon: mdi:umbrella-beach
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/patio
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.yard_patio_yard_patio_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.yard_patio_yard_patio_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.yard_patio_yard_patio_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.yard_patio_yard_patio_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.garage_garage_cleanliness
+            name: Garage
+            icon: mdi:garage
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.garage_garage_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.garage_garage_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.garage_garage_cleanliness
+            name: Garage
+            icon: mdi:garage
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.garage_garage_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.garage_garage_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.garage_garage_cleanliness
+            name: Garage
+            icon: mdi:garage
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.garage_garage_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.garage_garage_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.garage_garage_cleanliness
+            name: Garage
+            icon: mdi:garage
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/garage
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.garage_garage_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.garage_garage_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.garage_garage_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.garage_garage_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+            name: Entry
+            icon: mdi:door
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+            name: Entry
+            icon: mdi:door
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+            name: Entry
+            icon: mdi:door
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+            name: Entry
+            icon: mdi:door
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/entry
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.laundry_entryway_laundry_entryway_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+            name: Landing
+            icon: mdi:stairs
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+            name: Landing
+            icon: mdi:stairs
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+            name: Landing
+            icon: mdi:stairs
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+            name: Landing
+            icon: mdi:stairs
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/landing
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.upstairs_landing_upstairs_landing_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.cass_office_cass_office_cleanliness
+            name: Cass' Office
+            icon: mdi:desk-lamp
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.cass_office_cass_office_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.cass_office_cass_office_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.cass_office_cass_office_cleanliness
+            name: Cass' Office
+            icon: mdi:desk-lamp
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.cass_office_cass_office_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.cass_office_cass_office_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.cass_office_cass_office_cleanliness
+            name: Cass' Office
+            icon: mdi:desk-lamp
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.cass_office_cass_office_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.cass_office_cass_office_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.cass_office_cass_office_cleanliness
+            name: Cass' Office
+            icon: mdi:desk-lamp
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/cass_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.cass_office_cass_office_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.cass_office_cass_office_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.cass_office_cass_office_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.cass_office_cass_office_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.jason_s_office_jason_s_office_cleanliness
+            name: Jason's Office
+            icon: mdi:chair-rolling
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.jason_s_office_jason_s_office_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.jason_s_office_jason_s_office_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.jason_s_office_jason_s_office_cleanliness
+            name: Jason's Office
+            icon: mdi:chair-rolling
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.jason_s_office_jason_s_office_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.jason_s_office_jason_s_office_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.jason_s_office_jason_s_office_cleanliness
+            name: Jason's Office
+            icon: mdi:chair-rolling
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.jason_s_office_jason_s_office_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.jason_s_office_jason_s_office_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.jason_s_office_jason_s_office_cleanliness
+            name: Jason's Office
+            icon: mdi:chair-rolling
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/jason_s_office
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.jason_s_office_jason_s_office_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.jason_s_office_jason_s_office_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.jason_s_office_jason_s_office_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.jason_s_office_jason_s_office_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Frontyard
+            icon: mdi:sunglasses
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Frontyard
+            icon: mdi:sunglasses
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Frontyard
+            icon: mdi:sunglasses
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Frontyard
+            icon: mdi:sunglasses
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/frontyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.yard_patio_yard_patio_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.yard_patio_yard_patio_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.yard_patio_yard_patio_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.yard_patio_yard_patio_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Backyard
+            icon: mdi:flower
+            color: green
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - clean
+                    - getting there
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Backyard
+            icon: mdi:flower
+            color: amber
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - due
+                    - past due
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Backyard
+            icon: mdi:flower
+            color: red
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                state_not:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: sensor.yard_patio_yard_patio_cleanliness
+                attribute: dirt_word
+                state:
+                    - filthy
+          - type: tile
+            entity: sensor.yard_patio_yard_patio_cleanliness
+            name: Backyard
+            icon: mdi:flower
+            state_content:
+              - state
+            tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            icon_tap_action:
+              action: navigate
+              navigation_path: /config/areas/area/backyard
+            grid_options:
+              columns: 12
+              rows: 2
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.yard_patio_yard_patio_cleanliness
+                    state:
+                      - unavailable
+                      - unknown
+                  - condition: state
+                    entity: sensor.yard_patio_yard_patio_cleanliness
+                    attribute: dirt_word
+                    state: no chores
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity: sensor.yard_patio_yard_patio_cleanliness
+                        state_not:
+                          - unavailable
+                          - unknown
+                      - condition: state
+                        entity: sensor.yard_patio_yard_patio_cleanliness
+                        attribute: dirt_word
+                        state_not:
+                          - clean
+                          - getting there
+                          - due
+                          - past due
+                          - filthy
+                          - no chores
