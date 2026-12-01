@@ -2275,6 +2275,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_living_room', 'on') -%}
           {%- set rid = '9529469e2b14e0557e64bc69' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -2303,12 +2304,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_living_room
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -2520,6 +2519,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_kitchen', 'on') -%}
           {%- set rid = '48f19622fb35ff8df7c535b8' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -2548,12 +2548,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_kitchen
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -2722,6 +2720,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_dining_room', 'on') -%}
           {%- set rid = '9133853b4cbb64efedb071b3' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -2750,12 +2749,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_dining_room
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -2954,6 +2951,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_bedroom', 'on') -%}
           {%- set rid = 'b9a4bbf00ca7412f4c78635e' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -2982,12 +2980,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_bedroom
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -3184,6 +3180,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_patio', 'on') -%}
           {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -3212,12 +3209,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_patio
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -3394,6 +3389,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_frontyard', 'on') -%}
           {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -3422,12 +3418,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_frontyard
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -3646,6 +3640,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_backyard', 'on') -%}
           {%- set rid = '6fc7a07366bffd95bc6f2887' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -3674,12 +3669,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_backyard
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -3861,6 +3854,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_garage', 'on') -%}
           {%- set rid = '9b8b1ad1cf9f1f8aacf59e57' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -3889,12 +3883,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_garage
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -4061,6 +4053,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_entry', 'on') -%}
           {%- set rid = '44fb0a605b29ffa25f10a246' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -4089,12 +4082,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_entry
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -4240,6 +4231,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_landing', 'on') -%}
           {%- set rid = '6de8b4df7538c66fa3d8a1b7' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -4268,12 +4260,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_landing
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -4468,6 +4458,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_cass_office', 'on') -%}
           {%- set rid = '9b6b87ac0bfdad150e63b022' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -4496,12 +4487,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_cass_office
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
@@ -4680,6 +4669,7 @@ views:
           rows: 2
       - type: markdown
         content: |-
+          {%- if is_state('input_boolean.show_chores_jason_s_office', 'on') -%}
           {%- set rid = '650885ae439c398614eea08b' -%}
           {%- set ns = namespace(rows=[], due=0) -%}
           {%- for s in states.sensor if s.attributes.room_id == rid
@@ -4708,12 +4698,10 @@ views:
           - {{ r[1] }}: {{ r[2] }}
           {% endfor %}
           {%- endif -%}
+          {%- endif -%}
+        show_empty: false
         grid_options:
           columns: 12
-        visibility:
-        - condition: state
-          entity: input_boolean.show_chores_jason_s_office
-          state: 'on'
     - type: grid
       column_span: 1
       cards:
