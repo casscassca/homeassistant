@@ -6,4 +6,6 @@
   unique_id: finley_home_charging_energy
   unit_prefix: k
   round: 5
-  method: trapezoidal
+  method: left
+  max_sub_interval:
+    minutes: 1
