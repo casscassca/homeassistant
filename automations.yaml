@@ -518,3 +518,92 @@
     - action: camera.turn_on
       target:
         entity_id: camera.patio
+
+- id: garage_left_open_while_away
+  alias: Garage door left open while away
+  description: >-
+    Notify both phones if the garage door stays open for 5 minutes while
+    Cass and Jason are both away and guests are not over. Also fires if
+    the last person leaves and the door has already been open 5 minutes.
+    Reminds every 15 minutes until the door closes or someone gets home.
+  mode: restart
+  triggers:
+  - trigger: state
+    entity_id: cover.garage_door
+    to: 'open'
+    for:
+      minutes: 5
+    id: door_open
+  - trigger: state
+    entity_id:
+    - person.cass
+    - person.jason
+    from: home
+    id: last_left
+  conditions:
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: person.cass
+      state: home
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: person.jason
+      state: home
+  - condition: state
+    entity_id: input_boolean.guests_over
+    state: 'off'
+  - condition: state
+    entity_id: cover.garage_door
+    state: 'open'
+  - condition: or
+    conditions:
+    - condition: trigger
+      id: door_open
+    - condition: template
+      value_template: '{{ (as_timestamp(now()) - as_timestamp(states.cover.garage_door.last_changed))
+        >= 300 }}'
+  actions:
+  - repeat:
+      until:
+      - condition: or
+        conditions:
+        - condition: not
+          conditions:
+          - condition: state
+            entity_id: cover.garage_door
+            state: 'open'
+        - condition: state
+          entity_id: person.cass
+          state: home
+        - condition: state
+          entity_id: person.jason
+          state: home
+        - condition: state
+          entity_id: input_boolean.guests_over
+          state: 'on'
+      sequence:
+      - action: notify.mobile_app_pixel
+        continue_on_error: true
+        data:
+          title: Garage door open
+          message: The garage door has been open for {{ ((as_timestamp(now()) - as_timestamp(states.cover.garage_door.last_changed))
+            / 60) | int }} minutes and nobody's home.
+          data:
+            tag: garage_left_open
+            clickAction: /home-view/garage
+            notification_icon: mdi:garage-open
+            ttl: 0
+            priority: high
+      - action: notify.mobile_app_jason_s_iphone
+        continue_on_error: true
+        data:
+          title: Garage door open
+          message: The garage door has been open for {{ ((as_timestamp(now()) - as_timestamp(states.cover.garage_door.last_changed))
+            / 60) | int }} minutes and nobody's home.
+          data:
+            tag: garage_left_open
+            url: https://home.jassie.us/home-view/garage
+      - delay:
+          minutes: 15
