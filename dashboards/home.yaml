@@ -83,23 +83,29 @@ views:
                 entity: sensor.jason_s_iphone_battery_level
                 below: 21
               - condition: numeric_state
-                entity: sensor.dining_room_feeder_wet_food_remaining_cleaning_days
-                below: 2
-              - condition: numeric_state
                 entity: sensor.dining_room_feeder_dry_food_desiccant_remaining_days
                 below: 5
               - condition: state
                 entity: binary_sensor.dining_room_feeder_dry_food_food_status
                 state: "on"
               - condition: state
-                entity: binary_sensor.dining_room_feeder_wet_food_food_status
-                state: "on"
-              - condition: state
-                entity: binary_sensor.dining_room_feeder_wet_food_wi_fi
-                state_not: "on"
-              - condition: state
                 entity: binary_sensor.dining_room_feeder_dry_food_wi_fi
                 state_not: "on"
+              - condition: state
+                entity: binary_sensor.dining_room_petsafe_freshfeed_connected
+                state_not: "on"
+              - condition: state
+                entity: binary_sensor.dining_room_petsafe_freshfeed_fault
+                state: "on"
+              - condition: state
+                entity: sensor.dining_room_petsafe_freshfeed_estimated_food_level
+                state: "low"
+              - condition: state
+                entity: sensor.dining_room_petsafe_freshfeed_estimated_food_level
+                state: "empty"
+              - condition: state
+                entity: binary_sensor.dining_room_petsafe_freshfeed_estimated_empty_tray
+                state: "on"
               - condition: state
                 entity: binary_sensor.flume_sensor_home_leak_detected
                 state: "on"
@@ -196,14 +202,6 @@ views:
                 entity: sensor.jason_s_iphone_battery_level
                 below: 21
           - type: tile
-            entity: sensor.dining_room_feeder_wet_food_remaining_cleaning_days
-            name: Wet food cleaning due
-            color: amber
-            visibility:
-              - condition: numeric_state
-                entity: sensor.dining_room_feeder_wet_food_remaining_cleaning_days
-                below: 2
-          - type: tile
             entity: sensor.dining_room_feeder_dry_food_desiccant_remaining_days
             name: Desiccant running low
             color: amber
@@ -220,22 +218,6 @@ views:
                 entity: binary_sensor.dining_room_feeder_dry_food_food_status
                 state: "on"
           - type: tile
-            entity: binary_sensor.dining_room_feeder_wet_food_food_status
-            name: Wet food problem
-            color: red
-            visibility:
-              - condition: state
-                entity: binary_sensor.dining_room_feeder_wet_food_food_status
-                state: "on"
-          - type: tile
-            entity: binary_sensor.dining_room_feeder_wet_food_wi_fi
-            name: Wet feeder offline
-            color: red
-            visibility:
-              - condition: state
-                entity: binary_sensor.dining_room_feeder_wet_food_wi_fi
-                state_not: "on"
-          - type: tile
             entity: binary_sensor.dining_room_feeder_dry_food_wi_fi
             name: Dry feeder offline
             color: red
@@ -243,6 +225,38 @@ views:
               - condition: state
                 entity: binary_sensor.dining_room_feeder_dry_food_wi_fi
                 state_not: "on"
+          - type: tile
+            entity: binary_sensor.dining_room_petsafe_freshfeed_connected
+            name: Wet feeder offline
+            color: red
+            visibility:
+              - condition: state
+                entity: binary_sensor.dining_room_petsafe_freshfeed_connected
+                state_not: "on"
+          - type: tile
+            entity: binary_sensor.dining_room_petsafe_freshfeed_fault
+            name: Wet feeder fault
+            color: red
+            visibility:
+              - condition: state
+                entity: binary_sensor.dining_room_petsafe_freshfeed_fault
+                state: "on"
+          - type: tile
+            entity: sensor.dining_room_petsafe_freshfeed_estimated_food_level
+            name: Wet feeder low food
+            color: red
+            visibility:
+              - condition: or
+                conditions:
+                  - condition: state
+                    entity: sensor.dining_room_petsafe_freshfeed_estimated_food_level
+                    state: "low"
+                  - condition: state
+                    entity: sensor.dining_room_petsafe_freshfeed_estimated_food_level
+                    state: "empty"
+                  - condition: state
+                    entity: binary_sensor.dining_room_petsafe_freshfeed_estimated_empty_tray
+                    state: "on"
           - type: tile
             entity: binary_sensor.flume_sensor_home_leak_detected
             name: Water leak
@@ -583,8 +597,8 @@ views:
             icon: mdi:cat
             badges:
               - type: entity
-                entity: sensor.dining_room_feeder_wet_food_remaining_cleaning_days
-                name: Clean in
+                entity: sensor.dining_room_petsafe_freshfeed_estimated_meals_remaining
+                name: Wet meals left
                 show_state: true
           - type: tile
             entity: sensor.dining_room_feeder_dry_food_today_s_feeding_times
@@ -596,8 +610,12 @@ views:
             entity: sensor.dining_room_feeder_dry_food_next_feed_time
             name: Next dry meal
           - type: tile
-            entity: sensor.dining_room_feeder_wet_food_remaining_cleaning_days
-            name: Wet food clean in
+            entity: sensor.dining_room_petsafe_freshfeed_estimated_food_level
+            name: Wet food level
+            color: state
+          - type: tile
+            entity: sensor.dining_room_petsafe_freshfeed_status
+            name: Wet feeder
             color: state
           - type: tile
             entity: sensor.dining_room_feeder_dry_food_desiccant_remaining_days
@@ -2767,7 +2785,7 @@ views:
           columns: 6
           rows: 1
       - type: tile
-        entity: binary_sensor.dining_room_feeder_wet_food_food_status
+        entity: sensor.dining_room_petsafe_freshfeed_estimated_food_level
         name: Wet food
         color: state
         grid_options:
@@ -2787,8 +2805,14 @@ views:
           columns: 6
           rows: 1
       - type: tile
-        entity: sensor.dining_room_feeder_wet_food_remaining_cleaning_days
-        name: Wet food clean in
+        entity: sensor.dining_room_petsafe_freshfeed_estimated_meals_remaining
+        name: Wet meals left
+        grid_options:
+          columns: 6
+          rows: 1
+      - type: tile
+        entity: sensor.dining_room_petsafe_freshfeed_status
+        name: Wet feeder
         color: state
         grid_options:
           columns: 6
