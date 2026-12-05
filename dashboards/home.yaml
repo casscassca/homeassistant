@@ -74,6 +74,21 @@ views:
                 entity: cover.garage_door
                 state_not: "closed"
               - condition: state
+                entity: camera.patio
+                state: unavailable
+              - condition: state
+                entity: camera.backyard
+                state: unavailable
+              - condition: state
+                entity: camera.frontyard
+                state: unavailable
+              - condition: state
+                entity: camera.frontyard_driveway
+                state: unavailable
+              - condition: state
+                entity: camera.frontyard_doorbell
+                state: unavailable
+              - condition: state
                 entity: camera.backyard_bins
                 state: unavailable
               - condition: state
@@ -164,6 +179,66 @@ views:
               - condition: state
                 entity: cover.garage_door
                 state_not: "closed"
+          - type: tile
+            entity: camera.patio
+            name: Patio camera offline
+            color: red
+            hide_state: false
+            tap_action:
+              action: navigate
+              navigation_path: /security-view
+            visibility:
+              - condition: state
+                entity: camera.patio
+                state: unavailable
+          - type: tile
+            entity: camera.backyard
+            name: Backyard camera offline
+            color: red
+            hide_state: false
+            tap_action:
+              action: navigate
+              navigation_path: /security-view
+            visibility:
+              - condition: state
+                entity: camera.backyard
+                state: unavailable
+          - type: tile
+            entity: camera.frontyard
+            name: Frontyard camera offline
+            color: red
+            hide_state: false
+            tap_action:
+              action: navigate
+              navigation_path: /security-view
+            visibility:
+              - condition: state
+                entity: camera.frontyard
+                state: unavailable
+          - type: tile
+            entity: camera.frontyard_driveway
+            name: Driveway camera offline
+            color: red
+            hide_state: false
+            tap_action:
+              action: navigate
+              navigation_path: /security-view
+            visibility:
+              - condition: state
+                entity: camera.frontyard_driveway
+                state: unavailable
+          - type: tile
+            entity: camera.frontyard_doorbell
+            name: Doorbell camera offline
+            color: red
+            hide_state: false
+            tap_action:
+              action: navigate
+              navigation_path: /security-view
+            visibility:
+              - condition: state
+                entity: camera.frontyard_doorbell
+                state: unavailable
           - type: tile
             entity: camera.backyard_bins
             name: Bins camera offline
