@@ -3466,14 +3466,14 @@ views:
           rows: 1
       - type: tile
         entity: light.frontyard_reolink_floodlight
-        name: Front floodlight
+        name: Driveway floodlight
         color: state
         grid_options:
           columns: 6
           rows: 1
       - type: tile
         entity: light.frontyard_driveway_reolink_floodlight
-        name: Driveway floodlight
+        name: Front yard floodlight
         color: state
         grid_options:
           columns: 6
