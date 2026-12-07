@@ -261,7 +261,7 @@
   alias: Elawn - Ask before weekly mow
   description: >-
     Thursday at noon marks the weekly mow due. Each day at noon, while it is
-    due, ask both phones unless rain or hail fell yesterday or today, the
+    due, ask both phones unless rain or hail fell in the last 12 hours, the
     Hydrawise rain sensor is wet, the current condition is wet, or an hourly
     forecast in the next 4 hours is wet or at least 60 percent likely. The
     forecast does not send the mower home.
@@ -317,8 +317,8 @@
         {%- set lookahead_hours = 4 -%}
         {%- set high_probability = 60 -%}
         {%- set last_raw = states('input_text.elawn_last_rain') -%}
-        {%- set last_ts = as_timestamp(last_raw, 0) if last_raw not in ['unknown', 'unavailable', 'none', ''] else 0 -%}
-        {%- set recent_rain = last_ts >= as_timestamp(today_at() - timedelta(days=1)) -%}
+        {%- set last_dt = as_datetime(last_raw) if last_raw not in ['unknown', 'unavailable', 'none', ''] else none -%}
+        {%- set recent_rain = last_dt is not none and as_local(last_dt) >= now() - timedelta(hours=12) -%}
         {%- set current_rain = states('weather.forecast_home') in rainy -%}
         {%- set sensor_rain = is_state('binary_sensor.wayne_o_rain_sensor', 'on') -%}
         {%- set slot = hourly_forecast.get('weather.forecast_home', {}) if hourly_forecast is mapping else {} -%}
@@ -338,7 +338,7 @@
         {%- endfor -%}
         {{- recent_rain or current_rain or sensor_rain or ns.soon or ns.count == 0 -}}
     then:
-    - stop: Wet weather yesterday, today, or expected soon
+    - stop: Wet weather in the last 12 hours or expected soon
   - action: notify.mobile_app_pixel
     continue_on_error: true
     data:
