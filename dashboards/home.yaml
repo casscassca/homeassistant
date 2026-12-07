@@ -493,6 +493,21 @@ views:
               columns: 12
               rows: 3
           - type: picture-entity
+            entity: camera.backyard_bins
+            name: Bins
+            show_state: false
+            show_name: true
+            camera_image: camera.backyard_bins
+            camera_view: auto
+            aspect_ratio: "16:9"
+            fit_mode: cover
+            tap_action:
+              action: navigate
+              navigation_path: /security-view/bins
+            grid_options:
+              columns: 12
+              rows: 3
+          - type: picture-entity
             entity: camera.frontyard
             name: Driveway
             show_state: false
