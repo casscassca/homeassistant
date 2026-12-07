@@ -36,10 +36,10 @@
     data:
       camera_id: camera.frontyard_driveway
       snapshot_prefix: driveway
-      title: Person seen in Driveway
-      message: Person detected in the driveway
+      title: Person seen in Frontyard
+      message: Person detected in the front yard
       view_path: /security-view/driveway
-  alias: Frigate Driveway - Person Detected
+  alias: Frigate Frontyard - Person Detected
   conditions:
   - condition: not
     conditions:
@@ -69,10 +69,10 @@
     data:
       camera_id: camera.frontyard
       snapshot_prefix: front_yard
-      title: Person seen in Frontyard
-      message: Person detected in the front yard
+      title: Person seen in Driveway
+      message: Person detected in the driveway
       view_path: /security-view/frontyard
-  alias: Frigate Frontyard - Person Detected
+  alias: Frigate Driveway - Person Detected
   conditions:
   - condition: not
     conditions:

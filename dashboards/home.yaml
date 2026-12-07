@@ -205,7 +205,7 @@ views:
                 state: unavailable
           - type: tile
             entity: camera.frontyard
-            name: Frontyard camera offline
+            name: Driveway camera offline
             color: red
             hide_state: false
             tap_action:
@@ -217,7 +217,7 @@ views:
                 state: unavailable
           - type: tile
             entity: camera.frontyard_driveway
-            name: Driveway camera offline
+            name: Front yard camera offline
             color: red
             hide_state: false
             tap_action:
@@ -494,7 +494,7 @@ views:
               rows: 3
           - type: picture-entity
             entity: camera.frontyard
-            name: Front yard
+            name: Driveway
             show_state: false
             show_name: true
             camera_image: camera.frontyard
@@ -509,7 +509,7 @@ views:
               rows: 3
           - type: picture-entity
             entity: camera.frontyard_driveway
-            name: Driveway
+            name: Front yard
             show_state: false
             show_name: true
             camera_image: camera.frontyard_driveway
@@ -3529,7 +3529,7 @@ views:
         icon: mdi:cctv
       - type: picture-entity
         entity: camera.frontyard
-        name: Frontyard
+        name: Driveway
         show_state: false
         show_name: true
         camera_image: camera.frontyard
@@ -3541,7 +3541,7 @@ views:
           rows: 3
       - type: picture-entity
         entity: camera.frontyard_driveway
-        name: Driveway
+        name: Front yard
         show_state: false
         show_name: true
         camera_image: camera.frontyard_driveway

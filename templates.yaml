@@ -135,7 +135,7 @@
         {% endif %}
       {% endfor %}
       {{ ns.best }}
-  - name: Frontyard last event type
+  - name: Driveway last event type
     unique_id: frontyard_last_event_type
     icon: mdi:image-frame
     state: >
@@ -168,7 +168,7 @@
         {% endif %}
       {% endfor %}
       {{ ns.best }}
-  - name: Driveway last event type
+  - name: Frontyard last event type
     unique_id: driveway_last_event_type
     icon: mdi:image-frame
     state: >
@@ -272,7 +272,7 @@
       action: script.camera_power_toggle
       data:
         entity_id: camera.backyard_bins
-  - name: Frontyard camera power
+  - name: Driveway camera power
     unique_id: frontyard_camera_power
     icon: mdi:power
     state: "{{ states('camera.frontyard') in ['recording', 'streaming'] }}"
@@ -284,7 +284,7 @@
       action: script.camera_power_toggle
       data:
         entity_id: camera.frontyard
-  - name: Driveway camera power
+  - name: Frontyard camera power
     unique_id: driveway_camera_power
     icon: mdi:power
     state: "{{ states('camera.frontyard_driveway') in ['recording', 'streaming'] }}"

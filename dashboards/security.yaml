@@ -235,7 +235,7 @@ views:
                             state: streaming
                     card:
                       type: picture-glance
-                      title: Frontyard
+                      title: Driveway
                       entity: camera.frontyard
                       camera_image: camera.frontyard
                       camera_view: live
@@ -267,7 +267,7 @@ views:
                                 state: streaming
                     card:
                       type: picture-glance
-                      title: Frontyard
+                      title: Driveway
                       entity: switch.frontyard_camera_power
                       image: /local/frontyard_last.jpg
                       aspect_ratio: "16:9"
@@ -298,7 +298,7 @@ views:
                             state: streaming
                     card:
                       type: picture-glance
-                      title: Driveway
+                      title: Frontyard
                       entity: camera.frontyard_driveway
                       camera_image: camera.frontyard_driveway
                       camera_view: live
@@ -330,7 +330,7 @@ views:
                                 state: streaming
                     card:
                       type: picture-glance
-                      title: Driveway
+                      title: Frontyard
                       entity: switch.driveway_camera_power
                       image: /local/frontyard_driveway_last.jpg
                       aspect_ratio: "16:9"
@@ -620,7 +620,7 @@ views:
                             state: streaming
                     card:
                       type: picture-glance
-                      title: Frontyard
+                      title: Driveway
                       entity: camera.frontyard
                       camera_image: camera.frontyard
                       camera_view: live
@@ -652,7 +652,7 @@ views:
                                 state: streaming
                     card:
                       type: picture-glance
-                      title: Frontyard
+                      title: Driveway
                       entity: switch.frontyard_camera_power
                       image: /local/frontyard_last.jpg
                       aspect_ratio: "16:9"
@@ -683,7 +683,7 @@ views:
                             state: streaming
                     card:
                       type: picture-glance
-                      title: Driveway
+                      title: Frontyard
                       entity: camera.frontyard_driveway
                       camera_image: camera.frontyard_driveway
                       camera_view: live
@@ -715,7 +715,7 @@ views:
                                 state: streaming
                     card:
                       type: picture-glance
-                      title: Driveway
+                      title: Frontyard
                       entity: switch.driveway_camera_power
                       image: /local/frontyard_driveway_last.jpg
                       aspect_ratio: "16:9"
@@ -1332,7 +1332,7 @@ views:
                             - binary_sensor.backyard_bins_person_occupancy
                             - binary_sensor.backyard_bins_motion
                             - binary_sensor.backyard_bins_all_occupancy
-  - title: Frontyard
+  - title: Driveway
     path: frontyard
     icon: mdi:cctv
     subview: true
@@ -1356,7 +1356,7 @@ views:
                         state: streaming
                 card:
                   type: picture-glance
-                  title: Frontyard
+                  title: Driveway
                   entity: camera.frontyard
                   camera_image: camera.frontyard
                   camera_view: live
@@ -1387,7 +1387,7 @@ views:
                             state: streaming
                 card:
                   type: picture-glance
-                  title: Frontyard
+                  title: Driveway
                   entity: switch.frontyard_camera_power
                   image: /local/frontyard_last.jpg
                   aspect_ratio: "16:9"
@@ -1537,7 +1537,7 @@ views:
                             - binary_sensor.frontyard_person_occupancy
                             - binary_sensor.frontyard_motion
                             - binary_sensor.frontyard_all_occupancy
-  - title: Driveway
+  - title: Frontyard
     path: driveway
     icon: mdi:cctv
     subview: true
@@ -1561,7 +1561,7 @@ views:
                         state: streaming
                 card:
                   type: picture-glance
-                  title: Driveway
+                  title: Frontyard
                   entity: camera.frontyard_driveway
                   camera_image: camera.frontyard_driveway
                   camera_view: live
@@ -1592,7 +1592,7 @@ views:
                             state: streaming
                 card:
                   type: picture-glance
-                  title: Driveway
+                  title: Frontyard
                   entity: switch.driveway_camera_power
                   image: /local/frontyard_driveway_last.jpg
                   aspect_ratio: "16:9"
