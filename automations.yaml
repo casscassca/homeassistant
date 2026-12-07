@@ -607,3 +607,85 @@
             url: https://home.jassie.us/home-view/garage
       - delay:
           minutes: 15
+
+- id: freshfeed_fault_or_offline
+  alias: FreshFeed fault or offline
+  description: >-
+    Notify both phones if the Dining Room FreshFeed shows a fault for
+    1 minute, stays offline for 10 minutes, or reports an interrupted
+    or skipped-fault feed. Alerts overnight and when someone is home.
+  mode: queued
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.dining_room_petsafe_freshfeed_fault
+    to: 'on'
+    not_from:
+    - unavailable
+    - unknown
+    for:
+      minutes: 1
+    id: fault
+  - trigger: state
+    entity_id: binary_sensor.dining_room_petsafe_freshfeed_connected
+    to: 'off'
+    not_from:
+    - unavailable
+    - unknown
+    for:
+      minutes: 10
+    id: offline
+  - trigger: state
+    entity_id: event.dining_room_petsafe_freshfeed_feeding
+    not_from:
+    - unavailable
+    - unknown
+    id: feeding
+  conditions:
+  - condition: or
+    conditions:
+    - condition: trigger
+      id: fault
+    - condition: trigger
+      id: offline
+    - condition: template
+      value_template: >-
+        {{ trigger.to_state.attributes.event_type in ['interrupted', 'skipped_fault'] }}
+  actions:
+  - variables:
+      alert_tag: |-
+        {%- if trigger.id == 'fault' -%}
+        freshfeed_fault
+        {%- elif trigger.id == 'offline' -%}
+        freshfeed_offline
+        {%- else -%}
+        freshfeed_feeding
+        {%- endif -%}
+      alert_message: |-
+        {%- if trigger.id == 'fault' -%}
+        FreshFeed has a fault, so the cats may not have been fed
+        {%- elif trigger.id == 'offline' -%}
+        FreshFeed has been offline for 10 minutes
+        {%- elif trigger.to_state.attributes.event_type == 'interrupted' -%}
+        FreshFeed's feed was interrupted, so the cats may not have been fed
+        {%- else -%}
+        FreshFeed skipped a feed because of a fault, so the cats may not have been fed
+        {%- endif -%}
+  - action: notify.mobile_app_pixel
+    continue_on_error: true
+    data:
+      title: FreshFeed
+      message: '{{ alert_message }}'
+      data:
+        tag: '{{ alert_tag }}'
+        clickAction: /home-view/dining_room
+        notification_icon: mdi:cat
+        ttl: 0
+        priority: high
+  - action: notify.mobile_app_jason_s_iphone
+    continue_on_error: true
+    data:
+      title: FreshFeed
+      message: '{{ alert_message }}'
+      data:
+        tag: '{{ alert_tag }}'
+        url: https://home.jassie.us/home-view/dining_room
