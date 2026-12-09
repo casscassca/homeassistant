@@ -1,6 +1,9 @@
 good_morning_blinds:
   alias: Good Morning Blinds
-  description: ''
+  description: >-
+    Set downstairs blinds to their morning scenes. When guests are over,
+    leaves all upstairs blinds alone (Cass's office, the landing, and the
+    spare room).
   icon: mdi:sun-wireless-outline
   sequence:
   - repeat:
@@ -47,7 +50,9 @@ good_morning_blinds:
 
 good_night_blinds:
   alias: Good Night Blinds
-  description: ''
+  description: >-
+    Close downstairs blinds. When guests are over, leaves all upstairs
+    blinds alone (Cass's office, the landing, and the spare room).
   icon: mdi:weather-night
   sequence:
   - repeat:
@@ -60,6 +65,21 @@ good_night_blinds:
         wait: 20
       - scene: scene.server_room_gateway_main_bedroom_close
         wait: 24
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: '{{ repeat.item.scene }}'
+      - delay:
+          seconds: '{{ repeat.item.wait }}'
+      - action: scene.turn_on
+        target:
+          entity_id: '{{ repeat.item.scene }}'
+      - delay: 00:00:06
+  - condition: state
+    entity_id: input_boolean.guests_over
+    state: 'off'
+  - repeat:
+      for_each:
       - scene: scene.server_room_gateway_lounge_close
         wait: 16
       - scene: scene.server_room_gateway_media_close
@@ -79,7 +99,9 @@ good_night_blinds:
 
 hello_world:
   alias: Hello World
-  description: ''
+  description: >-
+    Open downstairs blinds. When guests are over, leaves all upstairs
+    blinds alone (Cass's office, the landing, and the spare room).
   icon: mdi:hand-wave
   sequence:
   - repeat:
@@ -92,6 +114,21 @@ hello_world:
         wait: 20
       - scene: scene.server_room_gateway_main_bedroom_open
         wait: 24
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: '{{ repeat.item.scene }}'
+      - delay:
+          seconds: '{{ repeat.item.wait }}'
+      - action: scene.turn_on
+        target:
+          entity_id: '{{ repeat.item.scene }}'
+      - delay: 00:00:06
+  - condition: state
+    entity_id: input_boolean.guests_over
+    state: 'off'
+  - repeat:
+      for_each:
       - scene: scene.server_room_gateway_lounge_open
         wait: 16
       - scene: scene.server_room_gateway_media_open
@@ -111,9 +148,14 @@ hello_world:
 
 good_morning_upstairs:
   alias: Good Morning Upstairs
-  description: ''
+  description: >-
+    Set the upstairs lounge and media blinds to Privacy. When guests are
+    over, leaves all upstairs blinds alone.
   icon: mdi:weather-sunset-up
   sequence:
+  - condition: state
+    entity_id: input_boolean.guests_over
+    state: 'off'
   - repeat:
       for_each:
       - scene: scene.server_room_gateway_lounge_privacy
