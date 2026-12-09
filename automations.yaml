@@ -18,9 +18,6 @@
     - condition: state
       entity_id: person.jason
       state: home
-  - condition: state
-    entity_id: input_boolean.guests_over
-    state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
       - as_timestamp(this.attributes.last_triggered)) > 120 }}'
@@ -51,9 +48,6 @@
     - condition: state
       entity_id: person.jason
       state: home
-  - condition: state
-    entity_id: input_boolean.guests_over
-    state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
       - as_timestamp(this.attributes.last_triggered)) > 120 }}'
@@ -84,9 +78,6 @@
     - condition: state
       entity_id: person.jason
       state: home
-  - condition: state
-    entity_id: input_boolean.guests_over
-    state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
       - as_timestamp(this.attributes.last_triggered)) > 120 }}'
@@ -117,9 +108,6 @@
     - condition: state
       entity_id: person.jason
       state: home
-  - condition: state
-    entity_id: input_boolean.guests_over
-    state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
       - as_timestamp(this.attributes.last_triggered)) > 120 }}'
@@ -150,9 +138,6 @@
     - condition: state
       entity_id: person.jason
       state: home
-  - condition: state
-    entity_id: input_boolean.guests_over
-    state: 'off'
   - condition: template
     value_template: '{{ this.attributes.last_triggered is none or (as_timestamp(now())
       - as_timestamp(this.attributes.last_triggered)) > 120 }}'
