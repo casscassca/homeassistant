@@ -678,42 +678,38 @@
 - id: guests_mirror_downstairs_thermostat_upstairs
   alias: 'Guests: mirror downstairs thermostat upstairs'
   description: >-
-    While guests are over, keep the upstairs Nest thermostat
-    (climate.landing) matching the downstairs one (climate.family_room):
-    same mode, preset, and setpoints. Re-syncs whenever either thermostat
-    changes, including when the Nest app schedule changes upstairs.
-    Only sends a change when a value
-    differs. When guests are no longer over it does nothing; the Nest
-    schedule takes over again at its next change.
+    While guests are over, copy the downstairs Nest thermostat
+    (climate.family_room) settings to the upstairs one (climate.landing):
+    same mode, preset, and setpoints. Runs when guests turn on, whenever
+    the downstairs thermostat changes, and at 5:02 PM and 5:02 AM, just
+    after the upstairs Nest schedule changes at 5 PM and 5 AM. It does
+    not react to changes made on the upstairs thermostat, so if a guest
+    adjusts upstairs it stays that way until the next run. Only sends a
+    change when a value differs. When guests are no longer over it does
+    nothing.
   mode: restart
   triggers:
   - trigger: state
     entity_id: input_boolean.guests_over
     to: 'on'
   - trigger: state
-    entity_id:
-    - climate.family_room
-    - climate.landing
+    entity_id: climate.family_room
   - trigger: state
-    entity_id:
-    - climate.family_room
-    - climate.landing
+    entity_id: climate.family_room
     attribute: target_temp_low
   - trigger: state
-    entity_id:
-    - climate.family_room
-    - climate.landing
+    entity_id: climate.family_room
     attribute: target_temp_high
   - trigger: state
-    entity_id:
-    - climate.family_room
-    - climate.landing
+    entity_id: climate.family_room
     attribute: temperature
   - trigger: state
-    entity_id:
-    - climate.family_room
-    - climate.landing
+    entity_id: climate.family_room
     attribute: preset_mode
+  - trigger: time
+    at: "17:02:00"
+  - trigger: time
+    at: "05:02:00"
   conditions:
   - condition: state
     entity_id: input_boolean.guests_over
