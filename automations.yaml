@@ -674,3 +674,115 @@
       data:
         tag: '{{ alert_tag }}'
         url: https://home.jassie.us/home-view/dining_room
+
+- id: guests_mirror_downstairs_thermostat_upstairs
+  alias: 'Guests: mirror downstairs thermostat upstairs'
+  description: >-
+    While guests are over, keep the upstairs Nest thermostat
+    (climate.landing) matching the downstairs one (climate.family_room):
+    same mode, preset, and setpoints. Re-syncs whenever either thermostat
+    changes, including when the Nest app schedule changes upstairs, and
+    every 15 minutes as a backstop. Only sends a change when a value
+    differs. When guests are no longer over it does nothing; the Nest
+    schedule takes over again at its next change.
+  mode: restart
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.guests_over
+    to: 'on'
+  - trigger: state
+    entity_id:
+    - climate.family_room
+    - climate.landing
+  - trigger: state
+    entity_id:
+    - climate.family_room
+    - climate.landing
+    attribute: target_temp_low
+  - trigger: state
+    entity_id:
+    - climate.family_room
+    - climate.landing
+    attribute: target_temp_high
+  - trigger: state
+    entity_id:
+    - climate.family_room
+    - climate.landing
+    attribute: temperature
+  - trigger: state
+    entity_id:
+    - climate.family_room
+    - climate.landing
+    attribute: preset_mode
+  - trigger: time_pattern
+    minutes: /15
+  conditions:
+  - condition: state
+    entity_id: input_boolean.guests_over
+    state: 'on'
+  - condition: template
+    value_template: >-
+      {{ states('climate.family_room') not in ['unavailable', 'unknown']
+         and states('climate.landing') not in ['unavailable', 'unknown'] }}
+  actions:
+  - delay:
+      seconds: 10
+  - condition: state
+    entity_id: input_boolean.guests_over
+    state: 'on'
+  - variables:
+      down_mode: "{{ states('climate.family_room') }}"
+      down_preset: "{{ state_attr('climate.family_room', 'preset_mode') }}"
+  - if:
+    - condition: template
+      value_template: "{{ states('climate.landing') != down_mode }}"
+    then:
+    - action: climate.set_hvac_mode
+      target:
+        entity_id: climate.landing
+      data:
+        hvac_mode: '{{ down_mode }}'
+  - if:
+    - condition: template
+      value_template: >-
+        {{ down_preset is not none
+           and state_attr('climate.landing', 'preset_mode') != down_preset }}
+    then:
+    - action: climate.set_preset_mode
+      target:
+        entity_id: climate.landing
+      data:
+        preset_mode: '{{ down_preset }}'
+  - if:
+    - condition: template
+      value_template: >-
+        {% set low_d = state_attr('climate.family_room', 'target_temp_low') %}
+        {% set high_d = state_attr('climate.family_room', 'target_temp_high') %}
+        {% set low_u = state_attr('climate.landing', 'target_temp_low') %}
+        {% set high_u = state_attr('climate.landing', 'target_temp_high') %}
+        {{ (down_mode == 'heat_cool' or down_preset == 'eco')
+           and low_d is not none and high_d is not none
+           and (low_u is none or high_u is none
+                or (low_d | float - low_u | float) | abs > 0.1
+                or (high_d | float - high_u | float) | abs > 0.1) }}
+    then:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.landing
+      data:
+        target_temp_low: "{{ state_attr('climate.family_room', 'target_temp_low') }}"
+        target_temp_high: "{{ state_attr('climate.family_room', 'target_temp_high') }}"
+  - if:
+    - condition: template
+      value_template: >-
+        {% set t_d = state_attr('climate.family_room', 'temperature') %}
+        {% set t_u = state_attr('climate.landing', 'temperature') %}
+        {{ down_mode in ['heat', 'cool'] and down_preset != 'eco'
+           and t_d is not none
+           and (t_u is none or (t_d | float - t_u | float) | abs > 0.1) }}
+    then:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.landing
+      data:
+        temperature: "{{ state_attr('climate.family_room', 'temperature') }}"
