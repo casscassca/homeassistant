@@ -79,6 +79,87 @@ google_assistant:
   service_account: !include SERVICE_ACCOUNT.JSON
   report_state: true
   expose_by_default: true
+  entity_config:
+    # PowerView scenes: voice should go through the HA blind scripts
+    scene.server_room_gateway_dads_room_close:
+      expose: false
+    scene.server_room_gateway_dads_room_open:
+      expose: false
+    scene.server_room_gateway_dads_room_privacy:
+      expose: false
+    scene.server_room_gateway_dining_room_close:
+      expose: false
+    scene.server_room_gateway_dining_room_open:
+      expose: false
+    scene.server_room_gateway_dining_room_privacy:
+      expose: false
+    scene.server_room_gateway_living_room_close:
+      expose: false
+    scene.server_room_gateway_living_room_open:
+      expose: false
+    scene.server_room_gateway_lounge_close:
+      expose: false
+    scene.server_room_gateway_lounge_open:
+      expose: false
+    scene.server_room_gateway_lounge_privacy:
+      expose: false
+    scene.server_room_gateway_main_bedroom_close:
+      expose: false
+    scene.server_room_gateway_main_bedroom_daytime_privacy:
+      expose: false
+    scene.server_room_gateway_main_bedroom_open:
+      expose: false
+    scene.server_room_gateway_main_bedroom_privacy:
+      expose: false
+    scene.server_room_gateway_media_close:
+      expose: false
+    scene.server_room_gateway_media_open:
+      expose: false
+    scene.server_room_gateway_media_privacy:
+      expose: false
+    scene.server_room_gateway_office_close:
+      expose: false
+    scene.server_room_gateway_office_open:
+      expose: false
+    scene.server_room_gateway_office_privacy:
+      expose: false
+    scene.server_room_gateway_the_office_close:
+      expose: false
+    scene.server_room_gateway_the_office_open:
+      expose: false
+    scene.server_room_gateway_the_office_privacy:
+      expose: false
+    # Lutron scenes: voice should go through the HA scripts
+    scene.smart_bridge_2_all_on:
+      expose: false
+    scene.smart_bridge_2_good_morning:
+      expose: false
+    scene.smart_bridge_2_goodnight:
+      expose: false
+    scene.smart_bridge_2_movie_time:
+      expose: false
+    # Guest-aware blind and light scripts
+    script.good_night_blinds:
+      expose: true
+      name: Good Night Blinds
+    script.good_morning_blinds:
+      expose: true
+      name: Good Morning Blinds
+    script.all_lights_off:
+      expose: true
+      name: All lights off
+    script.bedtime_lights:
+      expose: true
+      name: Bedtime lights
+    script.hello_world:
+      expose: true
+      name: Hello World
+    script.good_morning_upstairs:
+      expose: true
+      name: Good Morning Upstairs
+    script.privacy_blinds:
+      expose: true
+      name: Privacy Blinds
 
 rest_command:
   sweepy_webhook:
