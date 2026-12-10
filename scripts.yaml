@@ -98,7 +98,7 @@ good_night_blinds:
       - delay: 00:00:06
 
 hello_world:
-  alias: Hello World
+  alias: Open Downstairs Blinds
   description: >-
     Open downstairs blinds. When guests are over, leaves all upstairs
     blinds alone (Cass's office, the landing, and the spare room).
@@ -369,3 +369,13 @@ privacy_blinds:
         target:
           entity_id: '{{ repeat.item.scene }}'
       - delay: 00:00:06
+
+goodnight:
+  alias: Goodnight
+  description: >-
+    Runs Bedtime lights, then Good Night Blinds. Both skip the upstairs
+    lights and blinds when guests are over.
+  icon: mdi:weather-night
+  sequence:
+  - action: script.bedtime_lights
+  - action: script.good_night_blinds

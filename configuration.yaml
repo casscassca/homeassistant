@@ -153,7 +153,10 @@ google_assistant:
       name: Bedtime lights
     script.hello_world:
       expose: true
-      name: Hello World
+      name: Open Downstairs Blinds
+    script.goodnight:
+      expose: true
+      name: Goodnight
     script.good_morning_upstairs:
       expose: true
       name: Good Morning Upstairs
