@@ -681,8 +681,8 @@
     While guests are over, keep the upstairs Nest thermostat
     (climate.landing) matching the downstairs one (climate.family_room):
     same mode, preset, and setpoints. Re-syncs whenever either thermostat
-    changes, including when the Nest app schedule changes upstairs, and
-    every 15 minutes as a backstop. Only sends a change when a value
+    changes, including when the Nest app schedule changes upstairs.
+    Only sends a change when a value
     differs. When guests are no longer over it does nothing; the Nest
     schedule takes over again at its next change.
   mode: restart
@@ -714,8 +714,6 @@
     - climate.family_room
     - climate.landing
     attribute: preset_mode
-  - trigger: time_pattern
-    minutes: /15
   conditions:
   - condition: state
     entity_id: input_boolean.guests_over
