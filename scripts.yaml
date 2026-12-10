@@ -244,7 +244,9 @@ all_lights_off:
   alias: All lights off
   description: >-
     Turn off indoor lights and the patio, leaving porch, garage, yard,
-    camera, and garage-door lights alone.
+    camera, and garage-door lights alone. When guests are over, also
+    leaves upstairs lights and switches alone (Cass's office, the landing,
+    and the spare room).
   icon: mdi:lightbulb-off
   mode: single
   sequence:
@@ -254,6 +256,13 @@ all_lights_off:
         - switch.frontyard_foyer
         - switch.kitchen_under_cabinet
         - switch.patio_main
+      upstairs_entities: >-
+        {% set ns = namespace(items=[]) %}
+        {% for area in ['cass_office', 'landing', 'second_bedroom', 'upstairs_bathroom'] %}
+          {% set ns.items = ns.items + area_entities(area) %}
+        {% endfor %}
+        {{ ns.items }}
+      guests_over: "{{ is_state('input_boolean.guests_over', 'on') }}"
   - action: light.turn_off
     target:
       entity_id: >
@@ -261,17 +270,22 @@ all_lights_off:
            | rejectattr('attributes.entity_id', 'defined')
            | map(attribute='entity_id')
            | reject('search', outdoor_light_pattern)
+           | reject('in', upstairs_entities if guests_over else [])
            | list }}
   - action: switch.turn_off
     target:
-      entity_id: '{{ lighting_switches }}'
+      entity_id: >
+        {{ lighting_switches
+           | reject('in', upstairs_entities if guests_over else [])
+           | list }}
 
 bedtime_lights:
   alias: Bedtime lights
   description: >-
     Turn off indoor lights and the patio except the bedroom nightstand
     lamps. Leaves porch, garage, yard, camera, and garage-door lights
-    alone.
+    alone. When guests are over, also leaves upstairs lights and switches
+    alone (Cass's office, the landing, and the spare room).
   icon: mdi:bed
   mode: single
   sequence:
@@ -284,6 +298,13 @@ bedtime_lights:
         - switch.frontyard_foyer
         - switch.kitchen_under_cabinet
         - switch.patio_main
+      upstairs_entities: >-
+        {% set ns = namespace(items=[]) %}
+        {% for area in ['cass_office', 'landing', 'second_bedroom', 'upstairs_bathroom'] %}
+          {% set ns.items = ns.items + area_entities(area) %}
+        {% endfor %}
+        {{ ns.items }}
+      guests_over: "{{ is_state('input_boolean.guests_over', 'on') }}"
   - action: light.turn_off
     target:
       entity_id: >
@@ -292,10 +313,14 @@ bedtime_lights:
            | map(attribute='entity_id')
            | reject('in', keep_on)
            | reject('search', outdoor_light_pattern)
+           | reject('in', upstairs_entities if guests_over else [])
            | list }}
   - action: switch.turn_off
     target:
-      entity_id: '{{ lighting_switches }}'
+      entity_id: >
+        {{ lighting_switches
+           | reject('in', upstairs_entities if guests_over else [])
+           | list }}
 
 privacy_blinds:
   alias: Privacy Blinds
