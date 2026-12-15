@@ -374,6 +374,46 @@
     data:
       value: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
   mode: single
+- id: elawn_record_mow
+  alias: Elawn - Remember last mow
+  description: >-
+    When lawn_mower.navimow_x450 changes to mowing, or when
+    sensor.mower_navimow_mowing_progress becomes a number above 0, remember
+    the time in input_datetime.elawn_last_mow. Unknown or unavailable new
+    values are ignored, as are states restored after a restart (coming from
+    unavailable). A change from unknown to a number above 0 does count.
+  triggers:
+  - trigger: state
+    entity_id: lawn_mower.navimow_x450
+    to: mowing
+    not_from:
+    - unavailable
+    - unknown
+    id: mower
+  - trigger: state
+    entity_id: sensor.mower_navimow_mowing_progress
+    not_from: unavailable
+    id: progress
+  conditions:
+  - condition: or
+    conditions:
+    - condition: trigger
+      id: mower
+    - condition: and
+      conditions:
+      - condition: trigger
+        id: progress
+      - condition: template
+        value_template: >-
+          {{ trigger.to_state is not none
+             and trigger.to_state.state | float(-1) > 0 }}
+  actions:
+  - action: input_datetime.set_datetime
+    target:
+      entity_id: input_datetime.elawn_last_mow
+    data:
+      datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  mode: single
 - id: elawn_rain_dock
   alias: Elawn - Dock when the rain sensor is wet
   description: >-

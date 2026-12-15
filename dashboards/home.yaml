@@ -92,7 +92,7 @@ views:
                 entity: camera.backyard_bins
                 state: unavailable
               - condition: state
-                entity: input_boolean.elawn_mow_due
+                entity: binary_sensor.elawn_mow_overdue
                 state: "on"
               - condition: numeric_state
                 entity: sensor.jason_s_iphone_battery_level
@@ -252,12 +252,12 @@ views:
                 entity: camera.backyard_bins
                 state: unavailable
           - type: tile
-            entity: input_boolean.elawn_mow_due
+            entity: input_datetime.elawn_last_mow
             name: Elawn mow due
             color: amber
             visibility:
               - condition: state
-                entity: input_boolean.elawn_mow_due
+                entity: binary_sensor.elawn_mow_overdue
                 state: "on"
           - type: tile
             entity: sensor.jason_s_iphone_battery_level
