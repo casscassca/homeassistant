@@ -308,6 +308,14 @@ views:
                 entity: binary_sensor.dining_room_petsafe_freshfeed_fault
                 state: "on"
           - type: tile
+            entity: binary_sensor.freshfeed_problem
+            name: Wet feeder login or setup problem
+            color: red
+            visibility:
+              - condition: state
+                entity: binary_sensor.freshfeed_problem
+                state: "on"
+          - type: tile
             entity: binary_sensor.flume_sensor_home_leak_detected
             name: Water leak
             color: red

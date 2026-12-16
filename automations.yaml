@@ -637,8 +637,10 @@
   alias: FreshFeed fault or offline
   description: >-
     Notify both phones if the Dining Room FreshFeed shows a fault for
-    1 minute, stays offline for 10 minutes, or reports an interrupted
-    or skipped-fault feed. Alerts overnight and when someone is home.
+    1 minute, stays offline for 10 minutes, reports an interrupted
+    or skipped-fault feed, or binary_sensor.freshfeed_problem stays on
+    for 10 minutes (PetSafe sign-in expired or integration not loaded).
+    Alerts overnight and when someone is home.
   mode: queued
   triggers:
   - trigger: state
@@ -665,6 +667,15 @@
     - unavailable
     - unknown
     id: feeding
+  - trigger: state
+    entity_id: binary_sensor.freshfeed_problem
+    to: 'on'
+    not_from:
+    - unavailable
+    - unknown
+    for:
+      minutes: 10
+    id: problem
   conditions:
   - condition: or
     conditions:
@@ -672,6 +683,8 @@
       id: fault
     - condition: trigger
       id: offline
+    - condition: trigger
+      id: problem
     - condition: template
       value_template: >-
         {{ trigger.to_state.attributes.event_type in ['interrupted', 'skipped_fault'] }}
@@ -682,6 +695,8 @@
         freshfeed_fault
         {%- elif trigger.id == 'offline' -%}
         freshfeed_offline
+        {%- elif trigger.id == 'problem' -%}
+        freshfeed_problem
         {%- else -%}
         freshfeed_feeding
         {%- endif -%}
@@ -690,6 +705,8 @@
         FreshFeed has a fault, so the cats may not have been fed
         {%- elif trigger.id == 'offline' -%}
         FreshFeed has been offline for 10 minutes
+        {%- elif trigger.id == 'problem' -%}
+        FreshFeed needs attention: PetSafe sign-in expired or the integration is not loaded
         {%- elif trigger.to_state.attributes.event_type == 'interrupted' -%}
         FreshFeed's feed was interrupted, so the cats may not have been fed
         {%- else -%}
