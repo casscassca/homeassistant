@@ -837,3 +837,42 @@
         entity_id: climate.landing
       data:
         temperature: "{{ state_attr('climate.family_room', 'temperature') }}"
+
+- id: sync_permanent_outdoor_lights_with_garage_sconces
+  alias: Sync permanent outdoor lights with garage sconces
+  description: >-
+    When the garage sconces turn on or off, turn Permanent outdoor lights
+    (both Aqara eave strands) on or off to match. Transitions from
+    unavailable or unknown are ignored.
+  mode: restart
+  triggers:
+  - trigger: state
+    entity_id: switch.garage_sconces
+    to: 'on'
+    not_from:
+    - unavailable
+    - unknown
+    id: 'on'
+  - trigger: state
+    entity_id: switch.garage_sconces
+    to: 'off'
+    not_from:
+    - unavailable
+    - unknown
+    id: 'off'
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: 'on'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.permanent_outdoor_lights
+    - conditions:
+      - condition: trigger
+        id: 'off'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.permanent_outdoor_lights
