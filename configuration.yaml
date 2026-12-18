@@ -204,3 +204,7 @@ light:
     entities:
       - light.permanent_outdoor_lights_h1
       - light.permanent_outdoor_lights_h1_2
+
+# TEMPORARY (remove after reading): read-only dump of Aqara built-in effects.
+shell_command:
+  aqara_dump_effects: "python3 /config/shell_scripts/aqara_dump_effects.py"

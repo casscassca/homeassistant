@@ -876,3 +876,12 @@
       - action: light.turn_off
         target:
           entity_id: light.permanent_outdoor_lights
+
+- id: temp_aqara_dump_effects
+  alias: TEMP dump Aqara built-in effects
+  triggers:
+  - trigger: homeassistant
+    event: start
+  actions:
+  - delay: 00:00:20
+  - action: shell_command.aqara_dump_effects
