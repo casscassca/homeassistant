@@ -205,6 +205,34 @@ light:
       - light.permanent_outdoor_lights_h1
       - light.permanent_outdoor_lights_h1_2
 
-# TEMPORARY (remove after reading): read-only dump of Aqara built-in effects.
+# Built-in Aqara effects on both Permanent outdoor lights strands, via the
+# Matter server (startEffect on nodes 3 and 13).
 shell_command:
-  aqara_dump_effects: "python3 /config/shell_scripts/aqara_dump_effects.py"
+  set_permanent_outdoor_lights_effect: "python3 /config/shell_scripts/aqara_effect.py {{ effect_id }}"
+  # TEMPORARY: removes the public read-only effect dump from the earlier check.
+  aqara_cleanup_effect_dump: "rm -f /config/www/aqara_effects_dump.json"
+
+input_select:
+  permanent_outdoor_lights_preset:
+    name: Outdoor lights preset
+    icon: mdi:string-lights
+    options:
+    - White
+    - Christmas
+    - Candy Cane
+    - Holiday
+    - Halloween
+    - New Year's Eve
+    - Thanksgiving
+    - Valentine's Day
+    - Winter Snow
+    - Candlelight
+    - Warm
+    - Sunset
+    - Fireflies
+    - Ocean
+    - Neon
+    - Lava
+    - Glacier
+    - Dream
+    - Joy

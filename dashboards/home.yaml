@@ -3512,6 +3512,11 @@ views:
         entity: light.permanent_outdoor_lights
         name: Permanent outdoor lights
         color: state
+        tap_action:
+          action: navigate
+          navigation_path: /home-view/permanent-outdoor-lights
+        icon_tap_action:
+          action: toggle
         grid_options:
           columns: 6
           rows: 1
@@ -4858,3 +4863,48 @@ views:
           {% endfor %}
           {%- endif %}
           </details>
+  - title: Permanent outdoor lights
+    path: permanent-outdoor-lights
+    icon: mdi:string-lights
+    subview: true
+    back_path: /home-view/frontyard
+    type: sections
+    max_columns: 3
+    sections:
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Controls
+        heading_style: title
+        icon: mdi:lightbulb-group
+      - type: light
+        entity: light.permanent_outdoor_lights
+        name: Permanent outdoor lights
+        icon: mdi:string-lights
+      - type: tile
+        entity: script.permanent_outdoor_lights_reset_white
+        name: Reset to white lights
+        icon: mdi:white-balance-sunny
+        hide_state: true
+        tap_action:
+          action: perform-action
+          perform_action: script.permanent_outdoor_lights_reset_white
+        icon_tap_action:
+          action: perform-action
+          perform_action: script.permanent_outdoor_lights_reset_white
+        grid_options:
+          columns: 12
+          rows: 1
+    - type: grid
+      column_span: 1
+      cards:
+      - type: heading
+        heading: Presets
+        heading_style: title
+        icon: mdi:sparkles
+      - type: entities
+        entities:
+        - entity: input_select.permanent_outdoor_lights_preset
+          name: Preset
+          icon: mdi:string-lights

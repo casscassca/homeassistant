@@ -379,3 +379,23 @@ goodnight:
   sequence:
   - action: script.bedtime_lights
   - action: script.good_night_blinds
+
+permanent_outdoor_lights_reset_white:
+  alias: Reset to white lights
+  description: >-
+    Turns both Permanent outdoor lights strands on at full brightness in warm
+    white (3000 K) and sets the Outdoor lights preset back to White.
+  icon: mdi:lightbulb-on-outline
+  mode: single
+  sequence:
+  - action: light.turn_on
+    target:
+      entity_id: light.permanent_outdoor_lights
+    data:
+      color_temp_kelvin: 3000
+      brightness_pct: 100
+  - action: input_select.select_option
+    target:
+      entity_id: input_select.permanent_outdoor_lights_preset
+    data:
+      option: White
