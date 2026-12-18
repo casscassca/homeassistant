@@ -946,10 +946,3 @@
         data:
           effect_id: "{{ effect_ids[trigger.to_state.state] }}"
 
-- id: temp_aqara_cleanup_effect_dump
-  alias: TEMP remove Aqara effect dump
-  triggers:
-  - trigger: homeassistant
-    event: start
-  actions:
-  - action: shell_command.aqara_cleanup_effect_dump

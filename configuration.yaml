@@ -209,8 +209,6 @@ light:
 # Matter server (startEffect on nodes 3 and 13).
 shell_command:
   set_permanent_outdoor_lights_effect: "python3 /config/shell_scripts/aqara_effect.py {{ effect_id }}"
-  # TEMPORARY: removes the public read-only effect dump from the earlier check.
-  aqara_cleanup_effect_dump: "rm -f /config/www/aqara_effects_dump.json"
 
 input_select:
   permanent_outdoor_lights_preset:
