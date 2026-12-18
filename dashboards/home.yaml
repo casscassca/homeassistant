@@ -3508,6 +3508,13 @@ views:
         grid_options:
           columns: 6
           rows: 1
+      - type: tile
+        entity: light.permanent_outdoor_lights
+        name: Permanent outdoor lights
+        color: state
+        grid_options:
+          columns: 6
+          rows: 1
     - type: grid
       column_span: 1
       cards:

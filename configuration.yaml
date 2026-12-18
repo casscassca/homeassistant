@@ -195,3 +195,12 @@ logger:
   default: warning
   logs:
     custom_components.petlibro: debug
+
+# Both Aqara Permanent Outdoor Lights H1 strands controlled together.
+light:
+  - platform: group
+    name: Permanent outdoor lights
+    unique_id: permanent_outdoor_lights
+    entities:
+      - light.permanent_outdoor_lights_h1
+      - light.permanent_outdoor_lights_h1_2
