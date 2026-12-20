@@ -249,10 +249,15 @@
     due, ask both phones unless rain or hail fell in the last 12 hours, the
     Hydrawise rain sensor is wet, the current condition is wet, or an hourly
     forecast in the next 4 hours is wet or at least 60 percent likely. The
-    forecast does not send the mower home.
+    forecast does not send the mower home. Nothing runs while
+    input_boolean.elawn_winter_pause is on.
   triggers:
   - trigger: time
     at: "12:00:00"
+  conditions:
+  - condition: state
+    entity_id: input_boolean.elawn_winter_pause
+    state: "off"
   actions:
   # weekday() is Monday=0, so 3 is Thursday.
   - if:
@@ -452,7 +457,9 @@
   description: >-
     Yard's clear starts mowing and clears the weekly due flag, unless the
     Hydrawise rain sensor is already wet. Hold off leaves it due. Either
-    response clears the notification on both phones.
+    response clears the notification on both phones. While
+    input_boolean.elawn_winter_pause is on, Yard's clear never starts the
+    mower.
   triggers:
   - trigger: event
     event_type: mobile_app_notification_action
@@ -468,6 +475,9 @@
   - if:
     - condition: trigger
       id: yard_clear
+    - condition: state
+      entity_id: input_boolean.elawn_winter_pause
+      state: "off"
     - condition: state
       entity_id: binary_sensor.wayne_o_rain_sensor
       state: "on"
@@ -485,6 +495,9 @@
   - if:
     - condition: trigger
       id: yard_clear
+    - condition: state
+      entity_id: input_boolean.elawn_winter_pause
+      state: "off"
     - condition: not
       conditions:
       - condition: state
@@ -509,6 +522,273 @@
       message: clear_notification
       data:
         tag: elawn_yard_check
+  mode: single
+
+- id: elawn_winter_pause_enabled
+  alias: Elawn - Winter pause turned on
+  description: >-
+    When input_boolean.elawn_winter_pause turns on, clear the weekly mow due
+    flag, reset the spring warm-day count, and clear any open yard-check
+    notification on both phones.
+  triggers:
+  - trigger: state
+    entity_id: input_boolean.elawn_winter_pause
+    to: "on"
+    not_from:
+    - unavailable
+    - unknown
+  actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.elawn_mow_due
+  - action: input_number.set_value
+    target:
+      entity_id: input_number.elawn_warm_days
+    data:
+      value: 0
+  - action: notify.mobile_app_pixel
+    continue_on_error: true
+    data:
+      message: clear_notification
+      data:
+        tag: elawn_yard_check
+  - action: notify.mobile_app_jason_s_iphone
+    continue_on_error: true
+    data:
+      message: clear_notification
+      data:
+        tag: elawn_yard_check
+  mode: single
+- id: elawn_winter_pause_prompt
+  alias: Elawn - Ask about winter pause in December
+  description: >-
+    Each day at 12:05 PM in December, while input_boolean.elawn_winter_pause
+    is off, ask both phones whether to pause Elawn for winter, unless the
+    last winter prompt was sent less than 7 days ago.
+  triggers:
+  - trigger: time
+    at: "12:05:00"
+  conditions:
+  - condition: template
+    value_template: "{{ now().month == 12 }}"
+  - condition: state
+    entity_id: input_boolean.elawn_winter_pause
+    state: "off"
+  - condition: template
+    value_template: >-
+      {%- set last = as_datetime(states('input_datetime.elawn_winter_prompt_last_sent')) -%}
+      {{ last is none or (now() - as_local(last)).total_seconds() >= 7 * 24 * 3600 }}
+  actions:
+  - action: notify.mobile_app_pixel
+    continue_on_error: true
+    data:
+      title: Elawn
+      message: "December's here — ready to pause Elawn for winter?"
+      data:
+        tag: elawn-winter-prompt
+        icon_url: /local/elawn_icon_round.png
+        notification_icon: mdi:robot-mower
+        color: '#F28C28'
+        actions:
+        - action: ELAWN_PAUSE_WINTER
+          title: Pause for winter
+        - action: ELAWN_KEEP_MOWING
+          title: Keep mowing
+  - action: notify.mobile_app_jason_s_iphone
+    continue_on_error: true
+    data:
+      title: Elawn
+      message: "December's here — ready to pause Elawn for winter?"
+      data:
+        tag: elawn-winter-prompt
+        actions:
+        - action: ELAWN_PAUSE_WINTER
+          title: Pause for winter
+        - action: ELAWN_KEEP_MOWING
+          title: Keep mowing
+  - action: input_datetime.set_datetime
+    target:
+      entity_id: input_datetime.elawn_winter_prompt_last_sent
+    data:
+      datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  mode: single
+- id: elawn_spring_wakeup_prompt
+  alias: Elawn - Ask about waking up in spring
+  description: >-
+    Each day at 12:05 PM from February through May, while
+    input_boolean.elawn_winter_pause is on, count the day in
+    input_number.elawn_warm_days when today's forecast high is at least 65
+    degrees, otherwise reset the count. After 5 warm days in a row, ask both
+    phones whether to wake Elawn up, unless the last winter prompt was sent
+    less than 7 days ago. If the forecast cannot be read, the count is left
+    unchanged.
+  triggers:
+  - trigger: time
+    at: "12:05:00"
+  conditions:
+  - condition: template
+    value_template: "{{ now().month in [2, 3, 4, 5] }}"
+  - condition: state
+    entity_id: input_boolean.elawn_winter_pause
+    state: "on"
+  actions:
+  - action: weather.get_forecasts
+    continue_on_error: true
+    target:
+      entity_id: weather.forecast_home
+    data:
+      type: daily
+    response_variable: daily_forecast
+  - variables:
+      today_high: >-
+        {%- set slot = daily_forecast.get('weather.forecast_home', {}) if daily_forecast is defined and daily_forecast is mapping else {} -%}
+        {%- set forecasts = slot.get('forecast', []) if slot is mapping else [] -%}
+        {%- set forecasts = forecasts if forecasts is sequence and forecasts is not string else [] -%}
+        {%- set ns = namespace(high=none) -%}
+        {%- for item in forecasts -%}
+        {%- set when = as_datetime(item.datetime | default('', true)) -%}
+        {%- if ns.high is none and when is not none and as_local(when).date() == now().date() -%}
+        {%- set ns.high = item.temperature | default(none, true) -%}
+        {%- endif -%}
+        {%- endfor -%}
+        {%- if ns.high is none and forecasts | count > 0 -%}
+        {%- set ns.high = forecasts[0].temperature | default(none, true) -%}
+        {%- endif -%}
+        {{ ns.high if ns.high is not none else '' }}
+  - if:
+    - condition: template
+      value_template: "{{ today_high | float(-999) >= 65 }}"
+    then:
+    - action: input_number.increment
+      target:
+        entity_id: input_number.elawn_warm_days
+  - if:
+    - condition: template
+      value_template: "{{ today_high not in ['', none] and today_high | float(-999) < 65 }}"
+    then:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.elawn_warm_days
+      data:
+        value: 0
+  - condition: numeric_state
+    entity_id: input_number.elawn_warm_days
+    above: 4
+  - condition: template
+    value_template: >-
+      {%- set last = as_datetime(states('input_datetime.elawn_winter_prompt_last_sent')) -%}
+      {{ last is none or (now() - as_local(last)).total_seconds() >= 7 * 24 * 3600 }}
+  - action: notify.mobile_app_pixel
+    continue_on_error: true
+    data:
+      title: Elawn
+      message: "Looks warm enough to mow again — wake Elawn up?"
+      data:
+        tag: elawn-winter-prompt
+        icon_url: /local/elawn_icon_round.png
+        notification_icon: mdi:robot-mower
+        color: '#F28C28'
+        actions:
+        - action: ELAWN_WAKE_UP
+          title: Wake Elawn up
+        - action: ELAWN_NOT_YET
+          title: Not yet
+  - action: notify.mobile_app_jason_s_iphone
+    continue_on_error: true
+    data:
+      title: Elawn
+      message: "Looks warm enough to mow again — wake Elawn up?"
+      data:
+        tag: elawn-winter-prompt
+        actions:
+        - action: ELAWN_WAKE_UP
+          title: Wake Elawn up
+        - action: ELAWN_NOT_YET
+          title: Not yet
+  - action: input_datetime.set_datetime
+    target:
+      entity_id: input_datetime.elawn_winter_prompt_last_sent
+    data:
+      datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  mode: single
+- id: elawn_winter_prompt_response
+  alias: Elawn - Winter prompt response
+  description: >-
+    Pause for winter turns on input_boolean.elawn_winter_pause. Keep mowing
+    starts the 7-day cooldown. Wake Elawn up turns the winter pause off and
+    resets the warm-day count. Not yet resets the warm-day count and starts
+    the 7-day cooldown. Every response clears the winter prompt on both
+    phones.
+  triggers:
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: ELAWN_PAUSE_WINTER
+    id: pause
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: ELAWN_KEEP_MOWING
+    id: keep_mowing
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: ELAWN_WAKE_UP
+    id: wake_up
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: ELAWN_NOT_YET
+    id: not_yet
+  actions:
+  - if:
+    - condition: trigger
+      id: pause
+    then:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.elawn_winter_pause
+  - if:
+    - condition: trigger
+      id: wake_up
+    then:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.elawn_winter_pause
+  - if:
+    - condition: trigger
+      id:
+      - wake_up
+      - not_yet
+    then:
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.elawn_warm_days
+      data:
+        value: 0
+  - if:
+    - condition: trigger
+      id:
+      - keep_mowing
+      - not_yet
+    then:
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.elawn_winter_prompt_last_sent
+      data:
+        datetime: "{{ now().strftime('%Y-%m-%d %H:%M:%S') }}"
+  - action: notify.mobile_app_pixel
+    continue_on_error: true
+    data:
+      message: clear_notification
+      data:
+        tag: elawn-winter-prompt
+  - action: notify.mobile_app_jason_s_iphone
+    continue_on_error: true
+    data:
+      message: clear_notification
+      data:
+        tag: elawn-winter-prompt
   mode: single
 
 - id: patio_privacy_toggle

@@ -385,13 +385,15 @@
     unique_id: elawn_mow_overdue
     icon: mdi:robot-mower
     # On when Elawn has not mowed in more than 14 days, except in January
-    # and February. Off while input_datetime.elawn_last_mow has no value.
+    # and February or while input_boolean.elawn_winter_pause is on. Off
+    # while input_datetime.elawn_last_mow has no value.
     state: >-
       {% set last = as_datetime(states('input_datetime.elawn_last_mow')) %}
       {% if last is none %}
         false
       {% else %}
         {{ now().month not in [1, 2]
+           and not is_state('input_boolean.elawn_winter_pause', 'on')
            and (now() - as_local(last)).total_seconds() > 14 * 24 * 3600 }}
       {% endif %}
     attributes:

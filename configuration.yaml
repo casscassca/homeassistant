@@ -32,6 +32,20 @@ input_boolean:
   patio_privacy:
     name: Patio privacy
     icon: mdi:eye-off
+  elawn_winter_pause:
+    name: Elawn winter pause
+    icon: mdi:snowflake
+
+# No initial value. An initial would reset the count on every restart.
+input_number:
+  elawn_warm_days:
+    name: Elawn warm days
+    # Consecutive days with a forecast high of at least 65 degrees while
+    # Elawn is paused for winter.
+    min: 0
+    max: 30
+    step: 1
+    icon: mdi:weather-sunny
 
 input_datetime:
   elawn_last_mow:
@@ -40,6 +54,12 @@ input_datetime:
     has_date: true
     has_time: true
     icon: mdi:robot-mower
+  elawn_winter_prompt_last_sent:
+    name: Elawn winter prompt last sent
+    # No initial value. An initial replaces the saved time on every restart.
+    has_date: true
+    has_time: true
+    icon: mdi:snowflake
 
 # Load frontend themes from the themes folder
 frontend:

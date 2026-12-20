@@ -667,6 +667,10 @@ views:
             entity: binary_sensor.wayne_o_rain_sensor
             name: Rain sensor
             color: state
+          - type: tile
+            entity: input_boolean.elawn_winter_pause
+            name: Winter pause
+            color: state
 
       - type: grid
         column_span: 1
