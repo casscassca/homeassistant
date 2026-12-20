@@ -882,10 +882,11 @@
   description: >-
     When the Outdoor lights preset changes, set both Permanent outdoor lights
     strands to that preset. White turns them on at full brightness in warm
-    white (3000 K). Any other preset starts the matching built-in Aqara effect
-    on both strands (turning them on first only if they are off, so turning on
-    does not override the effect). Effect ids are the strands' own built-in
-    effect ids (tag 0 of 1/291503119/5).
+    white (3000 K). A (Static) preset plays a non-moving color pattern that
+    repeats light by light on both strands. Any other preset starts the
+    matching built-in Aqara effect on both strands (turning them on first only
+    if they are off, so turning on does not override the effect). Effect ids
+    are the strands' own built-in effect ids (tag 0 of 1/291503119/5).
   mode: restart
   triggers:
   - trigger: state
@@ -916,6 +917,9 @@
       Glacier: 49
       Dream: 39
       Joy: 38
+    static_presets:
+      Christmas (Static): christmas_static
+      Candy Cane (Static): candy_cane_static
   actions:
   - choose:
     - conditions:
@@ -929,6 +933,22 @@
         data:
           color_temp_kelvin: 3000
           brightness_pct: 100
+    - conditions:
+      - condition: template
+        value_template: "{{ trigger.to_state.state in static_presets }}"
+      sequence:
+      - if:
+        - condition: state
+          entity_id: light.permanent_outdoor_lights
+          state: 'off'
+        then:
+        - action: light.turn_on
+          target:
+            entity_id: light.permanent_outdoor_lights
+        - delay: 00:00:02
+      - action: shell_command.set_permanent_outdoor_lights_static_pattern
+        data:
+          preset: "{{ static_presets[trigger.to_state.state] }}"
     - conditions:
       - condition: template
         value_template: "{{ trigger.to_state.state in effect_ids }}"
