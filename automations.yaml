@@ -1366,7 +1366,7 @@
     Elawn mow due, Jason's iPhone battery, dry feeder desiccant/food/offline,
     FreshFeed offline/fault/login problem, water leak or high flow, and the
     permanent outdoor lights strands). If anything needs attention, send one
-    notification listing those items to both phones. Send nothing if
+    notification listing those items to Cassie's Pixel. Send nothing if
     everything is fine.
   mode: single
   triggers:
@@ -1438,11 +1438,3 @@
           tag: needs_attention_daily
           clickAction: /home-view/home
           notification_icon: mdi:alert
-    - action: notify.mobile_app_jason_s_iphone
-      continue_on_error: true
-      data:
-        title: Needs attention
-        message: "{{ items }}"
-        data:
-          tag: needs_attention_daily
-          url: https://home.jassie.us/home-view/home
