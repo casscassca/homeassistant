@@ -200,6 +200,16 @@ rest_command:
       x-webhook-secret: "{{ secret }}"
     content_type: "application/json"
     payload: '{"action": "{{ action }}"}'
+  # Google Wallet -> Actual Budget endpoint on actual-helpers (Alfred localhost only).
+  # The secret must hold the full header value: "Bearer <token>".
+  actual_wallet_add:
+    url: "http://127.0.0.1:3010/api/transactions"
+    method: POST
+    headers:
+      Authorization: !secret actual_wallet_api_token
+    content_type: "application/json"
+    payload: >-
+      {"wallet_card": {{ wallet_card | tojson }}, "amount": {{ amount | tojson }}, "tip20": {{ tip20 | tojson }}, "merchant": {{ merchant | tojson }}, "id": {{ id | tojson }}}
   petlibro_login:
     url: "https://api.us.petlibro.com/member/auth/login"
     method: POST

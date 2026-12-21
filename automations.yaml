@@ -1246,3 +1246,114 @@
         data:
           effect_id: "{{ effect_ids[trigger.to_state.state] }}"
 
+
+# Google Wallet purchases on Cassie's Pixel -> replacement notification with
+# Add / Add with 20% -> Actual Budget via actual-helpers (rest_command.actual_wallet_add).
+- id: wallet_purchase_prompt
+  alias: Wallet - Ask to add purchase to Actual
+  description: >-
+    When Google Wallet posts a purchase notification on the Pixel
+    (sensor.pixel_last_notification, text "$<amount> with <card>"), send a
+    replacement notification with Add and Add with 20% buttons. The card,
+    amount, post time and merchant travel in the button action string, so
+    several pending purchases never overwrite each other. Declines,
+    refunds and cards other than Jase Reverve, Cass Reserve and Chase
+    Checking are ignored.
+  triggers:
+  - trigger: state
+    entity_id: sensor.pixel_last_notification
+    not_to:
+    - unavailable
+    - unknown
+  conditions:
+  - condition: template
+    value_template: "{{ trigger.to_state.attributes.get('package', '') == 'com.google.android.apps.walletnfcrel' }}"
+  - condition: template
+    value_template: >-
+      {{ trigger.to_state.attributes.get('android.text', trigger.to_state.state) | string
+         | regex_match('^\$[\d,]+\.\d{2} with (Jase Reverve|Jase Reserve|Cass Reserve|Chase Checking)\s*$', ignorecase=True) }}
+  - condition: template
+    value_template: >-
+      {% set t = (trigger.to_state.attributes.get('android.title', '') | string) ~ ' ' ~ (trigger.to_state.attributes.get('android.text', trigger.to_state.state) | string) %}
+      {{ 'declined' not in (t | lower) and 'refund' not in (t | lower) }}
+  actions:
+  - variables:
+      wallet_text: "{{ trigger.to_state.attributes.get('android.text', trigger.to_state.state) | string | trim }}"
+      wallet_amount: "{{ wallet_text.split(' with ')[0] | replace('$', '') | replace(',', '') | trim }}"
+      wallet_card: "{{ wallet_text.split(' with ', 1)[1] | trim }}"
+      wallet_post_time: "{{ trigger.to_state.attributes.get('post_time', as_timestamp(trigger.to_state.last_changed) | int * 1000) }}"
+      wallet_merchant: >-
+        {{ (trigger.to_state.attributes.get('android.title', '') | string | replace('|', '-') | trim)[:60] or 'Google Wallet purchase' }}
+  - action: notify.mobile_app_pixel
+    data:
+      title: "{{ wallet_merchant }}"
+      message: "${{ '%.2f' | format(wallet_amount | float) }} with {{ wallet_card }}. Add to Actual?"
+      data:
+        tag: "wallet-{{ wallet_post_time }}"
+        actions:
+        - action: "WALLET_ADD|{{ wallet_card }}|{{ wallet_amount }}|{{ wallet_post_time }}|{{ wallet_merchant }}"
+          title: Add
+        - action: "WALLET_TIP|{{ wallet_card }}|{{ wallet_amount }}|{{ wallet_post_time }}|{{ wallet_merchant }}"
+          title: Add with 20%
+  mode: queued
+  max: 20
+
+- id: wallet_purchase_response
+  alias: Wallet - Add purchase to Actual
+  description: >-
+    Add or Add with 20% on a Wallet purchase notification posts the
+    purchase to Actual Budget as an uncleared transaction through
+    actual-helpers, then replaces the notification with the result. On
+    failure the buttons come back so it can be retried.
+  triggers:
+  - trigger: event
+    event_type: mobile_app_notification_action
+  conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.event.data.action is string and (trigger.event.data.action.startswith('WALLET_ADD|') or trigger.event.data.action.startswith('WALLET_TIP|')) }}
+  actions:
+  - variables:
+      parts: "{{ trigger.event.data.action.split('|', 4) }}"
+      tip20: "{{ parts[0] == 'WALLET_TIP' }}"
+      wallet_card: "{{ parts[1] | default('') }}"
+      wallet_amount: "{{ parts[2] | default('') }}"
+      wallet_post_time: "{{ parts[3] | default('') }}"
+      wallet_merchant: "{{ parts[4] | default('Google Wallet purchase') }}"
+  - action: rest_command.actual_wallet_add
+    continue_on_error: true
+    response_variable: actual_response
+    data:
+      wallet_card: "{{ wallet_card }}"
+      amount: "{{ wallet_amount }}"
+      tip20: "{{ tip20 }}"
+      merchant: "{{ wallet_merchant }}"
+      id: "{{ wallet_post_time }}-{{ wallet_amount }}"
+  - if:
+    - condition: template
+      value_template: "{{ actual_response is defined and actual_response.status | default(0) == 200 }}"
+    then:
+    - action: notify.mobile_app_pixel
+      data:
+        title: Added to Actual
+        message: >-
+          {{ wallet_merchant }}: ${{ '%.2f' | format((actual_response.content.amountCents | int | abs) / 100) }}{{ ' (with 20%)' if tip20 else '' }}
+          to {{ actual_response.content.account }}
+        data:
+          tag: "wallet-{{ wallet_post_time }}"
+          timeout: 30
+    else:
+    - action: notify.mobile_app_pixel
+      data:
+        title: "Couldn't add to Actual"
+        message: >-
+          {{ wallet_merchant }} ${{ wallet_amount }}: {{ actual_response.content.error | default('actual-helpers did not respond') if actual_response is defined and actual_response.content is mapping else 'actual-helpers did not respond' }}. Tap to retry.
+        data:
+          tag: "wallet-{{ wallet_post_time }}"
+          actions:
+          - action: "WALLET_ADD|{{ wallet_card }}|{{ wallet_amount }}|{{ wallet_post_time }}|{{ wallet_merchant }}"
+            title: Add
+          - action: "WALLET_TIP|{{ wallet_card }}|{{ wallet_amount }}|{{ wallet_post_time }}|{{ wallet_merchant }}"
+            title: Add with 20%
+  mode: queued
+  max: 20
