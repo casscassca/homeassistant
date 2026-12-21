@@ -359,8 +359,7 @@
         {% set t = finley | float(0) if finley not in ['unknown', 'unavailable', 'none', ''] else 0 %}
         {{ [balance | float(0) - t, 0] | max | round(5) }}
       {% endif %}
-    attributes:
-      last_reset: "{{ state_attr('sensor.balance_energy_today', 'last_reset') }}"
+    last_reset: "{{ state_attr('sensor.balance_energy_today', 'last_reset') }}"
 
   - name: Indoor panel energy this month
     unique_id: indoor_panel_energy_this_month
@@ -377,8 +376,7 @@
         {% set t = finley | float(0) if finley not in ['unknown', 'unavailable', 'none', ''] else 0 %}
         {{ [balance | float(0) - t, 0] | max | round(5) }}
       {% endif %}
-    attributes:
-      last_reset: "{{ state_attr('sensor.balance_energy_this_month', 'last_reset') }}"
+    last_reset: "{{ state_attr('sensor.balance_energy_this_month', 'last_reset') }}"
 
 - binary_sensor:
   - name: Elawn mow overdue
