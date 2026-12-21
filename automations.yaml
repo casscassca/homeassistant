@@ -919,7 +919,7 @@
     Notify both phones if the Dining Room FreshFeed shows a fault for
     1 minute, stays offline for 10 minutes, reports an interrupted
     or skipped-fault feed, or binary_sensor.freshfeed_problem stays on
-    for 10 minutes (PetSafe sign-in expired or integration not loaded).
+    for 10 minutes (integration missing or not loaded).
     Alerts overnight and when someone is home.
   mode: queued
   triggers:
@@ -986,7 +986,7 @@
         {%- elif trigger.id == 'offline' -%}
         FreshFeed has been offline for 10 minutes
         {%- elif trigger.id == 'problem' -%}
-        FreshFeed needs attention: PetSafe sign-in expired or the integration is not loaded
+        FreshFeed needs attention: the PetSafe integration is missing or not loaded
         {%- elif trigger.to_state.attributes.event_type == 'interrupted' -%}
         FreshFeed's feed was interrupted, so the cats may not have been fed
         {%- else -%}
@@ -1364,7 +1364,7 @@
     Every day at 9:00 AM, check every item in the Home dashboard's Needs
     attention section (open doors and windows, garage door, offline cameras,
     Elawn mow due, Jason's iPhone battery, dry feeder desiccant/food/offline,
-    FreshFeed offline/fault/login problem, water leak or high flow, and the
+    FreshFeed offline/fault/setup problem, water leak or high flow, and the
     permanent outdoor lights strands). If anything needs attention, send one
     notification listing those items to Cassie's Pixel. Send nothing if
     everything is fine.
@@ -1392,7 +1392,7 @@
           ('binary_sensor.elawn_mow_overdue', 'on', 'Elawn mow due'),
           ('binary_sensor.dining_room_feeder_dry_food_food_status', 'on', 'Dry food problem'),
           ('binary_sensor.dining_room_petsafe_freshfeed_fault', 'on', 'Wet feeder fault'),
-          ('binary_sensor.freshfeed_problem', 'on', 'Wet feeder login or setup problem'),
+          ('binary_sensor.freshfeed_problem', 'on', 'Wet feeder setup problem'),
           ('binary_sensor.flume_sensor_home_leak_detected', 'on', 'Water leak'),
           ('binary_sensor.flume_sensor_home_high_flow', 'on', 'High water flow'),
         ] -%}

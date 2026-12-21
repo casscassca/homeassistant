@@ -324,7 +324,7 @@ views:
                 state: "on"
           - type: tile
             entity: binary_sensor.freshfeed_problem
-            name: Wet feeder login or setup problem
+            name: Wet feeder setup problem
             color: red
             visibility:
               - condition: state

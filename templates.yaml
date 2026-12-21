@@ -397,8 +397,8 @@
     attributes:
       last_mow: "{{ states('input_datetime.elawn_last_mow') }}"
 
-# Trigger-based: a plain state template does not re-render when a Repairs
-# issue changes. The 5-minute pattern is a fallback.
+# Trigger-based. The 5-minute pattern is a fallback, since config entry
+# state changes do not always update the connected sensor.
 - triggers:
     - trigger: homeassistant
       event: start
@@ -414,28 +414,16 @@
     - name: FreshFeed problem
       unique_id: freshfeed_problem
       icon: mdi:cat
-      # On when the PetSafe integration needs a new sign-in (HA reauth issue
-      # or the integration's cloud_auth issue), when its config entry is not
+      # On when the PetSafe integration's config entry is missing or not
       # loaded, or when the FreshFeed connected sensor is unavailable/unknown.
-      # An expired PetSafe login leaves the entry loaded and the LAN entities
-      # reporting, so the connected/fault sensors alone do not show it.
+      # An expired PetSafe cloud sign-in is ignored: the integration runs
+      # locally and keeps reporting without it.
       state: >-
         {% set ff = 'binary_sensor.dining_room_petsafe_freshfeed_connected' %}
         {% set ce = config_entry_id(ff) %}
         {% set st = config_entry_attr(ce, 'state') if ce is not none else none %}
         {% set st = (st.value if st.value is defined else st) if st is not none else none %}
-        {% set ns = namespace(signin=false) %}
-        {% for (domain, issue_id), item in issues().items() %}
-          {% if domain == 'homeassistant'
-                and issue_id == 'config_entry_reauth_petsafe_freshfeed_' ~ ce %}
-            {% set ns.signin = true %}
-          {% elif domain == 'petsafe_freshfeed'
-                and issue_id == ce ~ '_cloud_auth' %}
-            {% set ns.signin = true %}
-          {% endif %}
-        {% endfor %}
-        {{ ns.signin
-           or ce is none
+        {{ ce is none
            or st != 'loaded'
            or states(ff) in ['unavailable', 'unknown'] }}
       attributes:
@@ -443,13 +431,3 @@
           {% set ce = config_entry_id('binary_sensor.dining_room_petsafe_freshfeed_connected') %}
           {% set st = config_entry_attr(ce, 'state') if ce is not none else none %}
           {{ (st.value if st.value is defined else st) if st is not none else 'none' }}
-        sign_in_required: >-
-          {% set ce = config_entry_id('binary_sensor.dining_room_petsafe_freshfeed_connected') %}
-          {% set ns = namespace(signin=false) %}
-          {% for (domain, issue_id), item in issues().items() %}
-            {% if (domain == 'homeassistant' and issue_id == 'config_entry_reauth_petsafe_freshfeed_' ~ ce)
-                  or (domain == 'petsafe_freshfeed' and issue_id == ce ~ '_cloud_auth') %}
-              {% set ns.signin = true %}
-            {% endif %}
-          {% endfor %}
-          {{ ns.signin }}
