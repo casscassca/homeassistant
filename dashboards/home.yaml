@@ -118,6 +118,21 @@ views:
               - condition: state
                 entity: binary_sensor.flume_sensor_home_high_flow
                 state: "on"
+              - condition: state
+                entity: binary_sensor.freshfeed_problem
+                state: "on"
+              # Permanent outdoor lights: check each strand, since the combined
+              # group stays available while only one strand is unavailable.
+              - condition: state
+                entity: light.permanent_outdoor_lights_h1
+                state:
+                  - unavailable
+                  - unknown
+              - condition: state
+                entity: light.permanent_outdoor_lights_h1_2
+                state:
+                  - unavailable
+                  - unknown
         cards:
           - type: heading
             heading: Needs attention
@@ -331,6 +346,34 @@ views:
               - condition: state
                 entity: binary_sensor.flume_sensor_home_high_flow
                 state: "on"
+          - type: tile
+            entity: light.permanent_outdoor_lights_h1
+            name: Lower outdoor lights offline
+            color: red
+            hide_state: false
+            tap_action:
+              action: navigate
+              navigation_path: /home-view/permanent-outdoor-lights
+            visibility:
+              - condition: state
+                entity: light.permanent_outdoor_lights_h1
+                state:
+                  - unavailable
+                  - unknown
+          - type: tile
+            entity: light.permanent_outdoor_lights_h1_2
+            name: Upper outdoor lights offline
+            color: red
+            hide_state: false
+            tap_action:
+              action: navigate
+              navigation_path: /home-view/permanent-outdoor-lights
+            visibility:
+              - condition: state
+                entity: light.permanent_outdoor_lights_h1_2
+                state:
+                  - unavailable
+                  - unknown
 
       - type: grid
         column_span: 3

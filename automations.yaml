@@ -1357,3 +1357,92 @@
             title: Add with 20%
   mode: queued
   max: 20
+
+- id: needs_attention_daily_summary
+  alias: Needs attention - Daily summary
+  description: >-
+    Every day at 9:00 AM, check every item in the Home dashboard's Needs
+    attention section (open doors and windows, garage door, offline cameras,
+    Elawn mow due, Jason's iPhone battery, dry feeder desiccant/food/offline,
+    FreshFeed offline/fault/login problem, water leak or high flow, and the
+    permanent outdoor lights strands). If anything needs attention, send one
+    notification listing those items to both phones. Send nothing if
+    everything is fine.
+  mode: single
+  triggers:
+  - trigger: time
+    at: "09:00:00"
+  actions:
+  - variables:
+      items: >-
+        {%- set ns = namespace(items=[]) -%}
+        {%- set checks = [
+          ('binary_sensor.entry_front_contact', 'on', 'Front door open'),
+          ('binary_sensor.patio_door_contact', 'on', 'Patio door open'),
+          ('binary_sensor.garage_inside_contact', 'on', "Garage inside door open"),
+          ('binary_sensor.garage_outside_contact', 'on', 'Garage outside door open'),
+          ('binary_sensor.jason_office_left_contact', 'on', "Jason's office left window open"),
+          ('binary_sensor.jason_office_right_contact', 'on', "Jason's office right window open"),
+          ('camera.patio', 'unavailable', 'Patio camera offline'),
+          ('camera.backyard', 'unavailable', 'Backyard camera offline'),
+          ('camera.frontyard', 'unavailable', 'Driveway camera offline'),
+          ('camera.frontyard_driveway', 'unavailable', 'Front yard camera offline'),
+          ('camera.frontyard_doorbell', 'unavailable', 'Doorbell camera offline'),
+          ('camera.backyard_bins', 'unavailable', 'Bins camera offline'),
+          ('binary_sensor.elawn_mow_overdue', 'on', 'Elawn mow due'),
+          ('binary_sensor.dining_room_feeder_dry_food_food_status', 'on', 'Dry food problem'),
+          ('binary_sensor.dining_room_petsafe_freshfeed_fault', 'on', 'Wet feeder fault'),
+          ('binary_sensor.freshfeed_problem', 'on', 'Wet feeder login or setup problem'),
+          ('binary_sensor.flume_sensor_home_leak_detected', 'on', 'Water leak'),
+          ('binary_sensor.flume_sensor_home_high_flow', 'on', 'High water flow'),
+        ] -%}
+        {%- for entity, want, label in checks -%}
+          {%- if is_state(entity, want) -%}
+            {%- set ns.items = ns.items + [label] -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if not is_state('cover.garage_door', 'closed') -%}
+          {%- set ns.items = ns.items + ['Garage door ' ~ states('cover.garage_door')] -%}
+        {%- endif -%}
+        {%- set batt = states('sensor.jason_s_iphone_battery_level') -%}
+        {%- if batt | float(-1) >= 0 and batt | float(-1) < 21 -%}
+          {%- set ns.items = ns.items + ["Jason's iPhone battery " ~ (batt | float | int) ~ '%'] -%}
+        {%- endif -%}
+        {%- set des = states('sensor.dining_room_feeder_dry_food_desiccant_remaining_days') -%}
+        {%- if des | float(-1) >= 0 and des | float(-1) < 5 -%}
+          {%- set ns.items = ns.items + ['Desiccant running low'] -%}
+        {%- endif -%}
+        {%- if not is_state('binary_sensor.dining_room_feeder_dry_food_wi_fi', 'on') -%}
+          {%- set ns.items = ns.items + ['Dry feeder offline'] -%}
+        {%- endif -%}
+        {%- if not is_state('binary_sensor.dining_room_petsafe_freshfeed_connected', 'on') -%}
+          {%- set ns.items = ns.items + ['Wet feeder offline'] -%}
+        {%- endif -%}
+        {%- if states('light.permanent_outdoor_lights_h1') in ['unavailable', 'unknown'] -%}
+          {%- set ns.items = ns.items + ['Lower outdoor lights offline'] -%}
+        {%- endif -%}
+        {%- if states('light.permanent_outdoor_lights_h1_2') in ['unavailable', 'unknown'] -%}
+          {%- set ns.items = ns.items + ['Upper outdoor lights offline'] -%}
+        {%- endif -%}
+        {{ ns.items | join(', ') }}
+  - if:
+    - condition: template
+      value_template: "{{ items | trim != '' }}"
+    then:
+    - action: notify.mobile_app_pixel
+      continue_on_error: true
+      data:
+        title: Needs attention
+        message: "{{ items }}"
+        data:
+          tag: needs_attention_daily
+          clickAction: /home-view/home
+          notification_icon: mdi:alert
+    - action: notify.mobile_app_jason_s_iphone
+      continue_on_error: true
+      data:
+        title: Needs attention
+        message: "{{ items }}"
+        data:
+          tag: needs_attention_daily
+          url: https://home.jassie.us/home-view/home
