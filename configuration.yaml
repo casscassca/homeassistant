@@ -33,7 +33,7 @@ input_boolean:
     name: Patio privacy
     icon: mdi:eye-off
   elawn_winter_pause:
-    name: Elawn winter pause
+    name: Winter mode
     icon: mdi:snowflake
 
 # No initial value. An initial would reset the count on every restart.

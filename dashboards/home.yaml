@@ -712,7 +712,7 @@ views:
             color: state
           - type: tile
             entity: input_boolean.elawn_winter_pause
-            name: Winter pause
+            name: Winter mode
             color: state
 
       - type: grid
