@@ -2162,3 +2162,184 @@
           data:
             target_temp_low: '{{ heat_temp }}'
             target_temp_high: '{{ cool_temp }}'
+- id: thermostat_external_change_alert
+  alias: Thermostat external change alert
+  description: Notifies Cassie's Pixel when either Nest thermostat changes outside Home Assistant to settings that differ
+    from the current Home Assistant schedule. Notification only; never changes the thermostat.
+  mode: queued
+  max: 20
+  triggers:
+  - trigger: state
+    entity_id:
+    - climate.family_room
+    - climate.landing
+  conditions:
+  - condition: template
+    value_template: |-
+      {%- if trigger.from_state is not none and trigger.to_state is not none -%}
+        {%- set old = trigger.from_state -%}
+        {%- set new = trigger.to_state -%}
+        {{ old.state not in ['unavailable','unknown'] and new.state not in ['unavailable','unknown']
+           and not new.context.user_id and not new.context.parent_id
+           and ([old.state, old.attributes.get('preset_mode'), old.attributes.get('temperature'), old.attributes.get('target_temp_low'), old.attributes.get('target_temp_high')]) != ([new.state, new.attributes.get('preset_mode'), new.attributes.get('temperature'), new.attributes.get('target_temp_low'), new.attributes.get('target_temp_high')]) }}
+      {%- else -%}
+        false
+      {%- endif -%}
+  actions:
+  - variables:
+      target: '{{ trigger.entity_id }}'
+      old_values: '{{ [trigger.from_state.state, trigger.from_state.attributes.get(''preset_mode''), trigger.from_state.attributes.get(''temperature''),
+        trigger.from_state.attributes.get(''target_temp_low''), trigger.from_state.attributes.get(''target_temp_high'')] }}'
+      triggered_values: '{{ [trigger.to_state.state, trigger.to_state.attributes.get(''preset_mode''), trigger.to_state.attributes.get(''temperature''),
+        trigger.to_state.attributes.get(''target_temp_low''), trigger.to_state.attributes.get(''target_temp_high'')] }}'
+      changed_at: '{{ as_timestamp(trigger.to_state.last_updated) }}'
+  - variables:
+      side: '{{ ''upstairs'' if target == ''climate.landing'' else ''downstairs'' }}'
+      expected: |-
+        {%- set side = 'upstairs' if target == 'climate.landing' else 'downstairs' -%}
+        {%- if side == 'downstairs' -%}
+        {%- set regular = [['weekday_day', 'input_datetime.downstairs_thermostat_weekday_day_time', 'downstairs_thermostat_weekday_day', [0, 1, 2, 3, 4]], ['weekday_night', 'input_datetime.downstairs_thermostat_weekday_night_time', 'downstairs_thermostat_weekday_night', [0, 1, 2, 3, 4]], ['weekend_day', 'input_datetime.downstairs_thermostat_weekend_day_time', 'downstairs_thermostat_weekend_day', [5, 6]], ['weekend_night', 'input_datetime.downstairs_thermostat_weekend_night_time', 'downstairs_thermostat_weekend_night', [5]], ['sunday_night', 'input_datetime.downstairs_thermostat_sunday_night_time', 'downstairs_thermostat_weekend_night', [6]]] -%}
+        {%- set guest = [['guest_weekday_day', 'input_datetime.downstairs_thermostat_guest_weekday_day_time', 'downstairs_thermostat_guest_weekday_day', [0, 1, 2, 3, 4]], ['guest_weekday_night', 'input_datetime.downstairs_thermostat_guest_weekday_night_time', 'downstairs_thermostat_guest_weekday_night', [0, 1, 2, 3, 4]], ['guest_weekend_day', 'input_datetime.downstairs_thermostat_guest_weekend_day_time', 'downstairs_thermostat_guest_weekend_day', [5, 6]], ['guest_weekend_night', 'input_datetime.downstairs_thermostat_guest_weekend_night_time', 'downstairs_thermostat_guest_weekend_night', [5]], ['guest_sunday_night', 'input_datetime.downstairs_thermostat_guest_sunday_night_time', 'downstairs_thermostat_guest_weekend_night', [6]]] -%}
+        {%- elif side == 'upstairs' -%}
+        {%- set regular = [['weekday_day', 'input_datetime.upstairs_thermostat_weekday_day_time', 'upstairs_thermostat_weekday_day', [0, 1, 2, 3, 4]], ['weekday_night', 'input_datetime.upstairs_thermostat_weekday_night_time', 'upstairs_thermostat_weekday_night', [0, 1, 2, 3, 4]], ['weekend_day', 'input_datetime.upstairs_thermostat_weekend_day_time', 'upstairs_thermostat_weekend_day', [5, 6]], ['weekend_night', 'input_datetime.upstairs_thermostat_weekend_night_time', 'upstairs_thermostat_weekend_night', [5, 6]]] -%}
+        {%- set guest = [['guest_weekday_day', 'input_datetime.upstairs_thermostat_guest_weekday_day_time', 'upstairs_thermostat_guest_weekday_day', [0, 1, 2, 3, 4]], ['guest_weekday_night', 'input_datetime.upstairs_thermostat_guest_weekday_night_time', 'upstairs_thermostat_guest_weekday_night', [0, 1, 2, 3, 4]], ['guest_weekend_day', 'input_datetime.upstairs_thermostat_guest_weekend_day_time', 'upstairs_thermostat_guest_weekend_day', [5, 6]], ['guest_weekend_night', 'input_datetime.upstairs_thermostat_guest_weekend_night_time', 'upstairs_thermostat_guest_weekend_night', [5]], ['guest_sunday_night', 'input_datetime.upstairs_thermostat_guest_sunday_night_time', 'upstairs_thermostat_guest_weekend_night', [6]]] -%}
+        {%- endif -%}
+        {%- set use_guest = is_state('input_boolean.guests_over','on') and is_state('input_boolean.' ~ side ~ '_thermostat_guest_same_as_regular','off') -%}
+        {%- set active = guest if use_guest else regular -%}
+        {%- set n = now() -%}
+        {%- set current = n.weekday() * 86400 + n.hour * 3600 + n.minute * 60 + n.second -%}
+        {%- set ns = namespace(age=9999999, base='') -%}
+        {%- for e in active -%}
+          {%- if use_guest or side != 'upstairs' or not e[0].startswith('weekend') or is_state('input_boolean.upstairs_thermostat_weekend_enabled','on') -%}
+            {%- set t = state_attr(e[1], 'timestamp') -%}
+            {%- if t is not none -%}
+              {%- for d in e[3] -%}
+                {%- set age = (current - (d * 86400 + (t | int))) % 604800 -%}
+                {%- if age < ns.age -%}
+                  {%- set ns.age = age -%}
+                  {%- set ns.base = e[2] -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {{ {'heat': states('input_number.' ~ ns.base ~ '_heat'), 'cool': states('input_number.' ~ ns.base ~ '_cool'), 'guest': use_guest, 'period': ns.base} }}
+  - variables:
+      memory: '{{ ''input_text.'' ~ side ~ ''_thermostat_external_alert'' }}'
+  - variables:
+      previous: |-
+        {%- set s = states(memory) -%}
+        {%- if s.startswith('{') -%}{{ s | from_json }}{%- else -%}{{ {} }}{%- endif -%}
+  - condition: template
+    value_template: '{{ (changed_at | float) > (previous.get(''p'', 0) | float) }}'
+  - variables:
+      initial_matches: |-
+        {%- if triggered_values is not none and is_number(expected.heat) and is_number(expected.cool) -%}
+        {{ triggered_values[0] == 'heat_cool' and triggered_values[1] in [none, 'none']
+         and is_number(triggered_values[3]) and is_number(triggered_values[4])
+         and ((triggered_values[3] | float) - (expected.heat | float)) | abs < 0.5
+         and ((triggered_values[4] | float) - (expected.cool | float)) | abs < 0.5 }}
+        {%- else -%}false{%- endif -%}
+  - condition: template
+    value_template: '{{ not (initial_matches | bool) }}'
+  - delay:
+      seconds: 30
+  - variables:
+      final_values: |-
+        {%- set s = states[target] -%}
+        {%- if s and s.state not in ['unavailable','unknown'] -%}
+        {{ [s.state, s.attributes.get('preset_mode'), s.attributes.get('temperature'), s.attributes.get('target_temp_low'), s.attributes.get('target_temp_high')] }}
+        {%- else -%}
+        {{ triggered_values }}
+        {%- endif -%}
+      expected: |-
+        {%- set side = 'upstairs' if target == 'climate.landing' else 'downstairs' -%}
+        {%- if side == 'downstairs' -%}
+        {%- set regular = [['weekday_day', 'input_datetime.downstairs_thermostat_weekday_day_time', 'downstairs_thermostat_weekday_day', [0, 1, 2, 3, 4]], ['weekday_night', 'input_datetime.downstairs_thermostat_weekday_night_time', 'downstairs_thermostat_weekday_night', [0, 1, 2, 3, 4]], ['weekend_day', 'input_datetime.downstairs_thermostat_weekend_day_time', 'downstairs_thermostat_weekend_day', [5, 6]], ['weekend_night', 'input_datetime.downstairs_thermostat_weekend_night_time', 'downstairs_thermostat_weekend_night', [5]], ['sunday_night', 'input_datetime.downstairs_thermostat_sunday_night_time', 'downstairs_thermostat_weekend_night', [6]]] -%}
+        {%- set guest = [['guest_weekday_day', 'input_datetime.downstairs_thermostat_guest_weekday_day_time', 'downstairs_thermostat_guest_weekday_day', [0, 1, 2, 3, 4]], ['guest_weekday_night', 'input_datetime.downstairs_thermostat_guest_weekday_night_time', 'downstairs_thermostat_guest_weekday_night', [0, 1, 2, 3, 4]], ['guest_weekend_day', 'input_datetime.downstairs_thermostat_guest_weekend_day_time', 'downstairs_thermostat_guest_weekend_day', [5, 6]], ['guest_weekend_night', 'input_datetime.downstairs_thermostat_guest_weekend_night_time', 'downstairs_thermostat_guest_weekend_night', [5]], ['guest_sunday_night', 'input_datetime.downstairs_thermostat_guest_sunday_night_time', 'downstairs_thermostat_guest_weekend_night', [6]]] -%}
+        {%- elif side == 'upstairs' -%}
+        {%- set regular = [['weekday_day', 'input_datetime.upstairs_thermostat_weekday_day_time', 'upstairs_thermostat_weekday_day', [0, 1, 2, 3, 4]], ['weekday_night', 'input_datetime.upstairs_thermostat_weekday_night_time', 'upstairs_thermostat_weekday_night', [0, 1, 2, 3, 4]], ['weekend_day', 'input_datetime.upstairs_thermostat_weekend_day_time', 'upstairs_thermostat_weekend_day', [5, 6]], ['weekend_night', 'input_datetime.upstairs_thermostat_weekend_night_time', 'upstairs_thermostat_weekend_night', [5, 6]]] -%}
+        {%- set guest = [['guest_weekday_day', 'input_datetime.upstairs_thermostat_guest_weekday_day_time', 'upstairs_thermostat_guest_weekday_day', [0, 1, 2, 3, 4]], ['guest_weekday_night', 'input_datetime.upstairs_thermostat_guest_weekday_night_time', 'upstairs_thermostat_guest_weekday_night', [0, 1, 2, 3, 4]], ['guest_weekend_day', 'input_datetime.upstairs_thermostat_guest_weekend_day_time', 'upstairs_thermostat_guest_weekend_day', [5, 6]], ['guest_weekend_night', 'input_datetime.upstairs_thermostat_guest_weekend_night_time', 'upstairs_thermostat_guest_weekend_night', [5]], ['guest_sunday_night', 'input_datetime.upstairs_thermostat_guest_sunday_night_time', 'upstairs_thermostat_guest_weekend_night', [6]]] -%}
+        {%- endif -%}
+        {%- set use_guest = is_state('input_boolean.guests_over','on') and is_state('input_boolean.' ~ side ~ '_thermostat_guest_same_as_regular','off') -%}
+        {%- set active = guest if use_guest else regular -%}
+        {%- set n = now() -%}
+        {%- set current = n.weekday() * 86400 + n.hour * 3600 + n.minute * 60 + n.second -%}
+        {%- set ns = namespace(age=9999999, base='') -%}
+        {%- for e in active -%}
+          {%- if use_guest or side != 'upstairs' or not e[0].startswith('weekend') or is_state('input_boolean.upstairs_thermostat_weekend_enabled','on') -%}
+            {%- set t = state_attr(e[1], 'timestamp') -%}
+            {%- if t is not none -%}
+              {%- for d in e[3] -%}
+                {%- set age = (current - (d * 86400 + (t | int))) % 604800 -%}
+                {%- if age < ns.age -%}
+                  {%- set ns.age = age -%}
+                  {%- set ns.base = e[2] -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {{ {'heat': states('input_number.' ~ ns.base ~ '_heat'), 'cool': states('input_number.' ~ ns.base ~ '_cool'), 'guest': use_guest, 'period': ns.base} }}
+  - variables:
+      final_matches: |-
+        {%- if final_values is not none and is_number(expected.heat) and is_number(expected.cool) -%}
+        {{ final_values[0] == 'heat_cool' and final_values[1] in [none, 'none']
+         and is_number(final_values[3]) and is_number(final_values[4])
+         and ((final_values[3] | float) - (expected.heat | float)) | abs < 0.5
+         and ((final_values[4] | float) - (expected.cool | float)) | abs < 0.5 }}
+        {%- else -%}false{%- endif -%}
+      signature: '{{ final_values | to_json }}'
+  - if:
+    - condition: template
+      value_template: '{{ final_matches | bool or final_values == old_values }}'
+    then:
+    - action: input_text.set_value
+      target:
+        entity_id: '{{ memory }}'
+      data:
+        value: '{{ {''p'': as_timestamp(now()), ''n'': previous.get(''n'', 0), ''v'': previous.get(''v'', '''')} | to_json
+          }}'
+    - stop: Thermostat matches the schedule or returned to its previous settings
+  - if:
+    - condition: template
+      value_template: '{{ previous.get(''v'', '''') == signature and (as_timestamp(now()) - (previous.get(''n'', 0) | float))
+        < 120 }}'
+    then:
+    - action: input_text.set_value
+      target:
+        entity_id: '{{ memory }}'
+      data:
+        value: '{{ {''p'': as_timestamp(now()), ''n'': previous.get(''n'', 0), ''v'': previous.get(''v'', '''')} | to_json
+          }}'
+    - stop: Duplicate external change
+  - action: notify.mobile_app_pixel
+    data:
+      title: '{{ (''Upstairs (Landing)'' if side == ''upstairs'' else ''Downstairs (Living room)'') ~ '' thermostat changed
+        outside Home Assistant'' }}'
+      message: |-
+        {%- macro tv(v) -%}
+        {%- if is_number(v) -%}{%- if (v | float) == ((v | float) | int) -%}{{ (v | float) | int }}{%- else -%}{{ (v | float) | round(1) }}{%- endif -%}
+        {%- else -%}unknown{%- endif -%}
+        {%- endmacro -%}
+        {%- macro describe(v) -%}
+        {%- if v[0] == 'heat_cool' -%}{{ tv(v[3]) }}–{{ tv(v[4]) }}°F (heat/cool)
+        {%- elif v[0] == 'heat' -%}{{ tv(v[2]) }}°F (heat)
+        {%- elif v[0] == 'cool' -%}{{ tv(v[2]) }}°F (cool)
+        {%- elif v[0] == 'off' -%}off
+        {%- else -%}{{ v[0] }}{%- endif -%}
+        {%- if v[1] not in [none, 'none'] -%}, preset {{ v[1] }}{%- endif -%}
+        {%- endmacro -%}
+        This change came from outside Home Assistant (Google or at the thermostat).
+        {{ describe(old_values) | trim }} → {{ describe(final_values) | trim }}
+        {%- if is_number(expected.heat) and is_number(expected.cool) %}
+        Home Assistant's {{ 'guest' if expected.guest else 'regular' }} schedule expects {{ tv(expected.heat) }}–{{ tv(expected.cool) }}°F (heat/cool) right now ({{ 'nighttime' if expected.period.endswith('_night') else 'daytime' }}).
+        {%- else %}
+        Home Assistant's expected schedule could not be read.
+        {%- endif %}
+        Home Assistant has not changed the thermostat back.
+  - action: input_text.set_value
+    target:
+      entity_id: '{{ memory }}'
+    data:
+      value: '{{ {''p'': as_timestamp(now()), ''n'': as_timestamp(now()), ''v'': signature} | to_json }}'

@@ -47,6 +47,16 @@ input_text:
     min: 0
     max: 16
 
+  # Last external-change alert for each thermostat, used to suppress duplicates.
+  downstairs_thermostat_external_alert:
+    name: Downstairs thermostat last external change alert
+    min: 0
+    max: 255
+  upstairs_thermostat_external_alert:
+    name: Upstairs thermostat last external change alert
+    min: 0
+    max: 255
+
 # No initial value. An initial would turn this off again on every restart.
 input_boolean:
   elawn_mow_due:
