@@ -95,9 +95,6 @@ views:
                 entity: binary_sensor.elawn_mow_overdue
                 state: "on"
               - condition: numeric_state
-                entity: sensor.jason_s_iphone_battery_level
-                below: 21
-              - condition: numeric_state
                 entity: sensor.dining_room_feeder_dry_food_desiccant_remaining_days
                 below: 5
               - condition: state
@@ -274,14 +271,6 @@ views:
               - condition: state
                 entity: binary_sensor.elawn_mow_overdue
                 state: "on"
-          - type: tile
-            entity: sensor.jason_s_iphone_battery_level
-            name: Jason's iPhone battery
-            color: red
-            visibility:
-              - condition: numeric_state
-                entity: sensor.jason_s_iphone_battery_level
-                below: 21
           - type: tile
             entity: sensor.dining_room_feeder_dry_food_desiccant_remaining_days
             name: Desiccant running low
