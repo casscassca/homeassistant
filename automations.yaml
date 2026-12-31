@@ -1012,110 +1012,6 @@
         tag: '{{ alert_tag }}'
         url: https://home.jassie.us/home-view/dining_room
 
-- id: guests_mirror_downstairs_thermostat_upstairs
-  alias: 'Guests: mirror downstairs thermostat upstairs'
-  description: >-
-    While guests are over, copy the downstairs Nest thermostat
-    (climate.family_room) settings to the upstairs one (climate.landing):
-    same mode, preset, and setpoints. Runs when guests turn on, whenever
-    the downstairs thermostat changes, and after either Home Assistant
-    thermostat schedule runs. It does
-    not react to changes made on the upstairs thermostat, so if a guest
-    adjusts upstairs it stays that way until the next run. Only sends a
-    change when a value differs. When guests are no longer over it does
-    nothing.
-  mode: restart
-  triggers:
-  - trigger: state
-    entity_id: input_boolean.guests_over
-    to: 'on'
-  - trigger: state
-    entity_id: climate.family_room
-  - trigger: state
-    entity_id: climate.family_room
-    attribute: target_temp_low
-  - trigger: state
-    entity_id: climate.family_room
-    attribute: target_temp_high
-  - trigger: state
-    entity_id: climate.family_room
-    attribute: temperature
-  - trigger: state
-    entity_id: climate.family_room
-    attribute: preset_mode
-  - trigger: event
-    event_type: thermostat_schedule_applied
-  conditions:
-  - condition: state
-    entity_id: input_boolean.guests_over
-    state: 'on'
-  - condition: template
-    value_template: >-
-      {{ states('climate.family_room') not in ['unavailable', 'unknown']
-         and states('climate.landing') not in ['unavailable', 'unknown'] }}
-  actions:
-  - delay:
-      seconds: 10
-  - condition: state
-    entity_id: input_boolean.guests_over
-    state: 'on'
-  - variables:
-      down_mode: "{{ states('climate.family_room') }}"
-      down_preset: "{{ state_attr('climate.family_room', 'preset_mode') }}"
-  - if:
-    - condition: template
-      value_template: "{{ states('climate.landing') != down_mode }}"
-    then:
-    - action: climate.set_hvac_mode
-      target:
-        entity_id: climate.landing
-      data:
-        hvac_mode: '{{ down_mode }}'
-  - if:
-    - condition: template
-      value_template: >-
-        {{ down_preset is not none
-           and state_attr('climate.landing', 'preset_mode') != down_preset }}
-    then:
-    - action: climate.set_preset_mode
-      target:
-        entity_id: climate.landing
-      data:
-        preset_mode: '{{ down_preset }}'
-  - if:
-    - condition: template
-      value_template: >-
-        {% set low_d = state_attr('climate.family_room', 'target_temp_low') %}
-        {% set high_d = state_attr('climate.family_room', 'target_temp_high') %}
-        {% set low_u = state_attr('climate.landing', 'target_temp_low') %}
-        {% set high_u = state_attr('climate.landing', 'target_temp_high') %}
-        {{ (down_mode == 'heat_cool' or down_preset == 'eco')
-           and low_d is not none and high_d is not none
-           and (low_u is none or high_u is none
-                or (low_d | float - low_u | float) | abs > 0.1
-                or (high_d | float - high_u | float) | abs > 0.1) }}
-    then:
-    - action: climate.set_temperature
-      target:
-        entity_id: climate.landing
-      data:
-        target_temp_low: "{{ state_attr('climate.family_room', 'target_temp_low') }}"
-        target_temp_high: "{{ state_attr('climate.family_room', 'target_temp_high') }}"
-  - if:
-    - condition: template
-      value_template: >-
-        {% set t_d = state_attr('climate.family_room', 'temperature') %}
-        {% set t_u = state_attr('climate.landing', 'temperature') %}
-        {{ down_mode in ['heat', 'cool'] and down_preset != 'eco'
-           and t_d is not none
-           and (t_u is none or (t_d | float - t_u | float) | abs > 0.1) }}
-    then:
-    - action: climate.set_temperature
-      target:
-        entity_id: climate.landing
-      data:
-        temperature: "{{ state_attr('climate.family_room', 'temperature') }}"
-
 - id: sync_permanent_outdoor_lights_with_garage_sconces
   alias: Sync permanent outdoor lights with garage sconces
   description: >-
@@ -1699,10 +1595,178 @@
         entity_id: input_text.thermostat_schedule_initialized
       data:
         value: done
+
+- id: thermostat_guest_schedule_initialize
+  alias: Thermostats - Initialize guest schedule settings
+  description: Initialize independent guest schedules once from the downstairs schedule. Later restarts
+    keep edited values.
+  mode: single
+  triggers:
+    - trigger: homeassistant
+      event: start
+  conditions:
+    - condition: template
+      value_template: '{{ is_state(''input_text.thermostat_schedule_initialized'', ''done'') and not is_state(''input_text.thermostat_guest_schedule_initialized'',
+        ''done'') }}'
+  actions:
+    - action: automation.turn_off
+      target:
+        entity_id:
+          - automation.downstairs_thermostat_schedule
+          - automation.upstairs_thermostat_schedule
+      data:
+        stop_actions: true
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.downstairs_thermostat_guest_weekday_day_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekday_day_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekday_day_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_day_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekday_day_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_day_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.downstairs_thermostat_guest_weekday_night_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekday_night_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekday_night_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_night_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekday_night_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_night_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.downstairs_thermostat_guest_weekend_day_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekend_day_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekend_day_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_day_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekend_day_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_day_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.downstairs_thermostat_guest_weekend_night_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekend_night_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekend_night_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_night_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.downstairs_thermostat_guest_weekend_night_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_night_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.downstairs_thermostat_guest_sunday_night_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_sunday_night_time'') }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.upstairs_thermostat_guest_weekday_day_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekday_day_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekday_day_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_day_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekday_day_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_day_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.upstairs_thermostat_guest_weekday_night_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekday_night_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekday_night_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_night_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekday_night_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekday_night_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.upstairs_thermostat_guest_weekend_day_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekend_day_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekend_day_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_day_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekend_day_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_day_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.upstairs_thermostat_guest_weekend_night_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_weekend_night_time'') }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekend_night_heat
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_night_heat'') | float }}'
+    - action: input_number.set_value
+      target:
+        entity_id: input_number.upstairs_thermostat_guest_weekend_night_cool
+      data:
+        value: '{{ states(''input_number.downstairs_thermostat_weekend_night_cool'') | float }}'
+    - action: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.upstairs_thermostat_guest_sunday_night_time
+      data:
+        time: '{{ states(''input_datetime.downstairs_thermostat_sunday_night_time'') }}'
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.downstairs_thermostat_guest_same_as_regular
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.upstairs_thermostat_guest_same_as_regular
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.thermostat_guest_schedule_initialized
+      data:
+        value: done
+    - action: automation.turn_on
+      target:
+        entity_id:
+          - automation.downstairs_thermostat_schedule
+          - automation.upstairs_thermostat_schedule
 - id: downstairs_thermostat_schedule
   alias: Downstairs thermostat schedule
-  description: Applies the editable schedule to climate.family_room. Manual changes last until the next
-    scheduled change. Restarts do not change the thermostat.
+  description: Applies the editable schedule to climate.family_room. While Guests Over is on, uses the
+    guest schedule unless Same as regular is on. Manual changes last until the next scheduled change or
+    guest-mode switch. Restarts do not change the thermostat.
   mode: queued
   max: 4
   triggers:
@@ -1740,22 +1804,114 @@
       at: input_datetime.downstairs_thermostat_sunday_night_time
       weekday:
         - sun
+    - trigger: time
+      id: guest_weekday_day
+      at: input_datetime.downstairs_thermostat_guest_weekday_day_time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+    - trigger: time
+      id: guest_weekday_night
+      at: input_datetime.downstairs_thermostat_guest_weekday_night_time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+    - trigger: time
+      id: guest_weekend_day
+      at: input_datetime.downstairs_thermostat_guest_weekend_day_time
+      weekday:
+        - sat
+        - sun
+    - trigger: time
+      id: guest_weekend_night
+      at: input_datetime.downstairs_thermostat_guest_weekend_night_time
+      weekday:
+        - sat
+    - trigger: time
+      id: guest_sunday_night
+      at: input_datetime.downstairs_thermostat_guest_sunday_night_time
+      weekday:
+        - sun
+    - trigger: state
+      id: switch
+      entity_id: input_boolean.guests_over
+      from: 'off'
+      to: 'on'
+    - trigger: state
+      id: switch
+      entity_id: input_boolean.guests_over
+      from: 'on'
+      to: 'off'
+    - trigger: state
+      id: same_changed
+      entity_id: input_boolean.downstairs_thermostat_guest_same_as_regular
+      from: 'on'
+      to: 'off'
+    - trigger: state
+      id: same_changed
+      entity_id: input_boolean.downstairs_thermostat_guest_same_as_regular
+      from: 'off'
+      to: 'on'
   conditions: []
   actions:
     - condition: template
-      value_template: '{{ is_state(''input_text.thermostat_schedule_initialized'', ''done'') }}'
+      value_template: '{{ is_state(''input_text.thermostat_schedule_initialized'', ''done'') and is_state(''input_text.thermostat_guest_schedule_initialized'',
+        ''done'') and states(''input_boolean.guests_over'') in [''on'', ''off''] }}'
+    - condition: template
+      value_template: '{{ trigger.id != ''switch'' or is_state(''input_boolean.downstairs_thermostat_guest_same_as_regular'',
+        ''off'') }}'
+    - condition: template
+      value_template: '{{ trigger.id != ''same_changed'' or is_state(''input_boolean.guests_over'', ''on'')
+        }}'
     - variables:
-        schedule_base: '{{ {''weekday_day'': ''downstairs_thermostat_weekday_day'', ''weekday_night'':
-          ''downstairs_thermostat_weekday_night'', ''weekend_day'': ''downstairs_thermostat_weekend_day'',
-          ''weekend_night'': ''downstairs_thermostat_weekend_night'', ''sunday_night'': ''downstairs_thermostat_weekend_night''}[trigger.id]
-          }}'
+        schedule_base: |
+          {%- set regular = [['weekday_day', 'input_datetime.downstairs_thermostat_weekday_day_time', 'downstairs_thermostat_weekday_day', [0, 1, 2, 3, 4]], ['weekday_night', 'input_datetime.downstairs_thermostat_weekday_night_time', 'downstairs_thermostat_weekday_night', [0, 1, 2, 3, 4]], ['weekend_day', 'input_datetime.downstairs_thermostat_weekend_day_time', 'downstairs_thermostat_weekend_day', [5, 6]], ['weekend_night', 'input_datetime.downstairs_thermostat_weekend_night_time', 'downstairs_thermostat_weekend_night', [5]], ['sunday_night', 'input_datetime.downstairs_thermostat_sunday_night_time', 'downstairs_thermostat_weekend_night', [6]]] -%}
+          {%- set guest = [['guest_weekday_day', 'input_datetime.downstairs_thermostat_guest_weekday_day_time', 'downstairs_thermostat_guest_weekday_day', [0, 1, 2, 3, 4]], ['guest_weekday_night', 'input_datetime.downstairs_thermostat_guest_weekday_night_time', 'downstairs_thermostat_guest_weekday_night', [0, 1, 2, 3, 4]], ['guest_weekend_day', 'input_datetime.downstairs_thermostat_guest_weekend_day_time', 'downstairs_thermostat_guest_weekend_day', [5, 6]], ['guest_weekend_night', 'input_datetime.downstairs_thermostat_guest_weekend_night_time', 'downstairs_thermostat_guest_weekend_night', [5]], ['guest_sunday_night', 'input_datetime.downstairs_thermostat_guest_sunday_night_time', 'downstairs_thermostat_guest_weekend_night', [6]]] -%}
+          {%- set use_guest = (is_state('input_boolean.guests_over', 'on') and is_state('input_boolean.downstairs_thermostat_guest_same_as_regular', 'off')) -%}
+          {%- set active = guest if use_guest else regular -%}
+          {%- set ns = namespace(age=9999999, base='') -%}
+          {%- if trigger.id in ['switch', 'same_changed'] -%}
+            {%- set n = now() -%}
+            {%- set current = n.weekday() * 86400 + n.hour * 3600 + n.minute * 60 + n.second -%}
+            {%- for e in active -%}
+              {%- if true -%}
+                {%- set t = state_attr(e[1], 'timestamp') -%}
+                {%- if t is not none -%}
+                  {%- for d in e[3] -%}
+                    {%- set age = (current - (d * 86400 + (t | int))) % 604800 -%}
+                    {%- if age < ns.age -%}
+                      {%- set ns.age = age -%}
+                      {%- set ns.base = e[2] -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for e in active -%}
+              {%- if e[0] == trigger.id -%}
+                  {%- set ns.base = e[2] -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {{ ns.base }}
+        applied_mode: '{{ ''guest'' if (is_state(''input_boolean.guests_over'', ''on'') and is_state(''input_boolean.downstairs_thermostat_guest_same_as_regular'',
+          ''off'')) else ''regular'' }}'
+    - condition: template
+      value_template: '{{ schedule_base | trim != '''' }}'
     - variables:
-        heat_temp: '{{ states(''input_number.'' ~ schedule_base ~ ''_heat'') | float(0) }}'
-        cool_temp: '{{ states(''input_number.'' ~ schedule_base ~ ''_cool'') | float(0) }}'
+        heat_temp: '{{ states(''input_number.'' ~ (schedule_base | trim) ~ ''_heat'') | float(0) }}'
+        cool_temp: '{{ states(''input_number.'' ~ (schedule_base | trim) ~ ''_cool'') | float(0) }}'
     - if:
         - or:
             - condition: template
-              value_template: '{{ states(''climate.family_room'') in [''unavailable'', ''unknown''] }}'
+              value_template: '{{ states(''climate.family_room'') in [''unavailable'',''unknown''] }}'
             - condition: template
               value_template: '{{ cool_temp - heat_temp < 3 }}'
       then:
@@ -1778,6 +1934,10 @@
         - wait_template: '{{ state_attr(''climate.family_room'', ''preset_mode'') == ''none'' }}'
           timeout: "00:00:30"
           continue_on_timeout: true
+    - condition: template
+      value_template: '{% set selected = ''guest'' if (is_state(''input_boolean.guests_over'', ''on'')
+        and is_state(''input_boolean.downstairs_thermostat_guest_same_as_regular'', ''off'')) else ''regular''
+        %}{{ selected == applied_mode and states(''input_boolean.guests_over'') in [''on'',''off''] }}'
     - if:
         - condition: template
           value_template: '{{ not is_state(''climate.family_room'', ''heat_cool'') }}'
@@ -1790,22 +1950,24 @@
         - wait_template: '{{ is_state(''climate.family_room'', ''heat_cool'') }}'
           timeout: "00:00:30"
           continue_on_timeout: true
-    - action: climate.set_temperature
-      target:
-        entity_id: climate.family_room
-      data:
-        target_temp_low: '{{ heat_temp }}'
-        target_temp_high: '{{ cool_temp }}'
-      continue_on_error: true
-    - event: thermostat_schedule_applied
-      event_data:
-        thermostat: climate.family_room
-        period: '{{ trigger.id }}'
+    - if:
+        - condition: template
+          value_template: '{% set selected = ''guest'' if (is_state(''input_boolean.guests_over'', ''on'')
+            and is_state(''input_boolean.downstairs_thermostat_guest_same_as_regular'', ''off'')) else
+            ''regular'' %}{{ selected == applied_mode and states(''input_boolean.guests_over'') in [''on'',''off'']
+            }}'
+      then:
+        - action: climate.set_temperature
+          target:
+            entity_id: climate.family_room
+          data:
+            target_temp_low: '{{ heat_temp }}'
+            target_temp_high: '{{ cool_temp }}'
 - id: upstairs_thermostat_schedule
   alias: Upstairs thermostat schedule
-  description: Applies the editable schedule to climate.landing. Manual changes last until the next scheduled
-    change. Restarts do not change the thermostat. While Guests Over is on, upstairs follows downstairs
-    instead.
+  description: Applies the editable schedule to climate.landing. While Guests Over is on, uses the guest
+    schedule unless Same as regular is on. Manual changes last until the next scheduled change or guest-mode
+    switch. Restarts do not change the thermostat.
   mode: queued
   max: 4
   triggers:
@@ -1839,80 +2001,164 @@
       weekday:
         - sat
         - sun
+    - trigger: time
+      id: guest_weekday_day
+      at: input_datetime.upstairs_thermostat_guest_weekday_day_time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+    - trigger: time
+      id: guest_weekday_night
+      at: input_datetime.upstairs_thermostat_guest_weekday_night_time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+    - trigger: time
+      id: guest_weekend_day
+      at: input_datetime.upstairs_thermostat_guest_weekend_day_time
+      weekday:
+        - sat
+        - sun
+    - trigger: time
+      id: guest_weekend_night
+      at: input_datetime.upstairs_thermostat_guest_weekend_night_time
+      weekday:
+        - sat
+    - trigger: time
+      id: guest_sunday_night
+      at: input_datetime.upstairs_thermostat_guest_sunday_night_time
+      weekday:
+        - sun
+    - trigger: state
+      id: switch
+      entity_id: input_boolean.guests_over
+      from: 'off'
+      to: 'on'
+    - trigger: state
+      id: switch
+      entity_id: input_boolean.guests_over
+      from: 'on'
+      to: 'off'
+    - trigger: state
+      id: same_changed
+      entity_id: input_boolean.upstairs_thermostat_guest_same_as_regular
+      from: 'on'
+      to: 'off'
+    - trigger: state
+      id: same_changed
+      entity_id: input_boolean.upstairs_thermostat_guest_same_as_regular
+      from: 'off'
+      to: 'on'
   conditions: []
   actions:
+    - condition: template
+      value_template: '{{ is_state(''input_text.thermostat_schedule_initialized'', ''done'') and is_state(''input_text.thermostat_guest_schedule_initialized'',
+        ''done'') and states(''input_boolean.guests_over'') in [''on'', ''off''] }}'
+    - condition: template
+      value_template: '{{ trigger.id != ''switch'' or is_state(''input_boolean.upstairs_thermostat_guest_same_as_regular'',
+        ''off'') }}'
+    - condition: template
+      value_template: '{{ trigger.id != ''same_changed'' or is_state(''input_boolean.guests_over'', ''on'')
+        }}'
+    - variables:
+        schedule_base: |
+          {%- set regular = [['weekday_day', 'input_datetime.upstairs_thermostat_weekday_day_time', 'upstairs_thermostat_weekday_day', [0, 1, 2, 3, 4]], ['weekday_night', 'input_datetime.upstairs_thermostat_weekday_night_time', 'upstairs_thermostat_weekday_night', [0, 1, 2, 3, 4]], ['weekend_day', 'input_datetime.upstairs_thermostat_weekend_day_time', 'upstairs_thermostat_weekend_day', [5, 6]], ['weekend_night', 'input_datetime.upstairs_thermostat_weekend_night_time', 'upstairs_thermostat_weekend_night', [5, 6]]] -%}
+          {%- set guest = [['guest_weekday_day', 'input_datetime.upstairs_thermostat_guest_weekday_day_time', 'upstairs_thermostat_guest_weekday_day', [0, 1, 2, 3, 4]], ['guest_weekday_night', 'input_datetime.upstairs_thermostat_guest_weekday_night_time', 'upstairs_thermostat_guest_weekday_night', [0, 1, 2, 3, 4]], ['guest_weekend_day', 'input_datetime.upstairs_thermostat_guest_weekend_day_time', 'upstairs_thermostat_guest_weekend_day', [5, 6]], ['guest_weekend_night', 'input_datetime.upstairs_thermostat_guest_weekend_night_time', 'upstairs_thermostat_guest_weekend_night', [5]], ['guest_sunday_night', 'input_datetime.upstairs_thermostat_guest_sunday_night_time', 'upstairs_thermostat_guest_weekend_night', [6]]] -%}
+          {%- set use_guest = (is_state('input_boolean.guests_over', 'on') and is_state('input_boolean.upstairs_thermostat_guest_same_as_regular', 'off')) -%}
+          {%- set active = guest if use_guest else regular -%}
+          {%- set ns = namespace(age=9999999, base='') -%}
+          {%- if trigger.id in ['switch', 'same_changed'] -%}
+            {%- set n = now() -%}
+            {%- set current = n.weekday() * 86400 + n.hour * 3600 + n.minute * 60 + n.second -%}
+            {%- for e in active -%}
+              {%- if use_guest or not e[0].startswith('weekend') or is_state('input_boolean.upstairs_thermostat_weekend_enabled', 'on') -%}
+                {%- set t = state_attr(e[1], 'timestamp') -%}
+                {%- if t is not none -%}
+                  {%- for d in e[3] -%}
+                    {%- set age = (current - (d * 86400 + (t | int))) % 604800 -%}
+                    {%- if age < ns.age -%}
+                      {%- set ns.age = age -%}
+                      {%- set ns.base = e[2] -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for e in active -%}
+              {%- if e[0] == trigger.id -%}
+                {%- if use_guest or not e[0].startswith('weekend') or is_state('input_boolean.upstairs_thermostat_weekend_enabled', 'on') -%}
+                  {%- set ns.base = e[2] -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {{ ns.base }}
+        applied_mode: '{{ ''guest'' if (is_state(''input_boolean.guests_over'', ''on'') and is_state(''input_boolean.upstairs_thermostat_guest_same_as_regular'',
+          ''off'')) else ''regular'' }}'
+    - condition: template
+      value_template: '{{ schedule_base | trim != '''' }}'
+    - variables:
+        heat_temp: '{{ states(''input_number.'' ~ (schedule_base | trim) ~ ''_heat'') | float(0) }}'
+        cool_temp: '{{ states(''input_number.'' ~ (schedule_base | trim) ~ ''_cool'') | float(0) }}'
+    - if:
+        - or:
+            - condition: template
+              value_template: '{{ states(''climate.landing'') in [''unavailable'',''unknown''] }}'
+            - condition: template
+              value_template: '{{ cool_temp - heat_temp < 3 }}'
+      then:
+        - action: persistent_notification.create
+          data:
+            notification_id: upstairs_thermostat_schedule_error
+            title: Upstairs thermostat schedule skipped
+            message: The upstairs thermostat was unavailable, or the cooling temperature was less than
+              3°F above the heating temperature. Check the thermostat and its schedule.
+        - stop: Thermostat unavailable or invalid temperature range
     - if:
         - condition: template
-          value_template: '{{ is_state(''input_boolean.guests_over'', ''on'') }}'
+          value_template: '{{ state_attr(''climate.landing'', ''preset_mode'') == ''eco'' }}'
       then:
-        - event: thermostat_schedule_applied
-          event_data:
-            thermostat: climate.landing
-            period: '{{ trigger.id }}'
-      else:
-        - if:
-            - condition: template
-              value_template: '{{ is_state(''input_boolean.guests_over'', ''off'') and (trigger.now.weekday()
-                < 5 or is_state(''input_boolean.upstairs_thermostat_weekend_enabled'', ''on'')) }}'
-          then:
-            - condition: template
-              value_template: '{{ is_state(''input_text.thermostat_schedule_initialized'', ''done'') }}'
-            - variables:
-                schedule_base: '{{ {''weekday_day'': ''upstairs_thermostat_weekday_day'', ''weekday_night'':
-                  ''upstairs_thermostat_weekday_night'', ''weekend_day'': ''upstairs_thermostat_weekend_day'',
-                  ''weekend_night'': ''upstairs_thermostat_weekend_night''}[trigger.id] }}'
-            - variables:
-                heat_temp: '{{ states(''input_number.'' ~ schedule_base ~ ''_heat'') | float(0) }}'
-                cool_temp: '{{ states(''input_number.'' ~ schedule_base ~ ''_cool'') | float(0) }}'
-            - if:
-                - or:
-                    - condition: template
-                      value_template: '{{ states(''climate.landing'') in [''unavailable'', ''unknown'']
-                        }}'
-                    - condition: template
-                      value_template: '{{ cool_temp - heat_temp < 3 }}'
-              then:
-                - action: persistent_notification.create
-                  data:
-                    notification_id: upstairs_thermostat_schedule_error
-                    title: Upstairs thermostat schedule skipped
-                    message: The upstairs thermostat was unavailable, or the cooling temperature was less
-                      than 3°F above the heating temperature. Check the thermostat and its schedule.
-                - stop: Thermostat unavailable or invalid temperature range
-            - condition: template
-              value_template: '{{ is_state(''input_boolean.guests_over'', ''off'') }}'
-            - if:
-                - condition: template
-                  value_template: '{{ state_attr(''climate.landing'', ''preset_mode'') == ''eco'' }}'
-              then:
-                - action: climate.set_preset_mode
-                  target:
-                    entity_id: climate.landing
-                  data:
-                    preset_mode: none
-                - wait_template: '{{ state_attr(''climate.landing'', ''preset_mode'') == ''none'' }}'
-                  timeout: "00:00:30"
-                  continue_on_timeout: true
-            - if:
-                - condition: template
-                  value_template: '{{ not is_state(''climate.landing'', ''heat_cool'') }}'
-              then:
-                - action: climate.set_hvac_mode
-                  target:
-                    entity_id: climate.landing
-                  data:
-                    hvac_mode: heat_cool
-                - wait_template: '{{ is_state(''climate.landing'', ''heat_cool'') }}'
-                  timeout: "00:00:30"
-                  continue_on_timeout: true
-            - if:
-                - condition: template
-                  value_template: '{{ is_state(''input_boolean.guests_over'', ''off'') }}'
-              then:
-                - action: climate.set_temperature
-                  target:
-                    entity_id: climate.landing
-                  data:
-                    target_temp_low: '{{ heat_temp }}'
-                    target_temp_high: '{{ cool_temp }}'
-                  continue_on_error: true
+        - action: climate.set_preset_mode
+          target:
+            entity_id: climate.landing
+          data:
+            preset_mode: none
+        - wait_template: '{{ state_attr(''climate.landing'', ''preset_mode'') == ''none'' }}'
+          timeout: "00:00:30"
+          continue_on_timeout: true
+    - condition: template
+      value_template: '{% set selected = ''guest'' if (is_state(''input_boolean.guests_over'', ''on'')
+        and is_state(''input_boolean.upstairs_thermostat_guest_same_as_regular'', ''off'')) else ''regular''
+        %}{{ selected == applied_mode and states(''input_boolean.guests_over'') in [''on'',''off''] }}'
+    - if:
+        - condition: template
+          value_template: '{{ not is_state(''climate.landing'', ''heat_cool'') }}'
+      then:
+        - action: climate.set_hvac_mode
+          target:
+            entity_id: climate.landing
+          data:
+            hvac_mode: heat_cool
+        - wait_template: '{{ is_state(''climate.landing'', ''heat_cool'') }}'
+          timeout: "00:00:30"
+          continue_on_timeout: true
+    - if:
+        - condition: template
+          value_template: '{% set selected = ''guest'' if (is_state(''input_boolean.guests_over'', ''on'')
+            and is_state(''input_boolean.upstairs_thermostat_guest_same_as_regular'', ''off'')) else ''regular''
+            %}{{ selected == applied_mode and states(''input_boolean.guests_over'') in [''on'',''off'']
+            }}'
+      then:
+        - action: climate.set_temperature
+          target:
+            entity_id: climate.landing
+          data:
+            target_temp_low: '{{ heat_temp }}'
+            target_temp_high: '{{ cool_temp }}'

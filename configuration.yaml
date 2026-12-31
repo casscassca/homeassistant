@@ -41,6 +41,12 @@ input_text:
     max: 16
     min: 0
 
+  # Guest thermostat schedules.
+  thermostat_guest_schedule_initialized:
+    name: Thermostat guest schedule initialized
+    min: 0
+    max: 16
+
 # No initial value. An initial would turn this off again on every restart.
 input_boolean:
   elawn_mow_due:
@@ -57,6 +63,14 @@ input_boolean:
   upstairs_thermostat_weekend_enabled:
     name: Upstairs thermostat weekend schedule enabled
     icon: mdi:calendar-weekend
+
+  # Guest thermostat schedules.
+  downstairs_thermostat_guest_same_as_regular:
+    name: Downstairs thermostat guest mode same as regular
+    icon: mdi:content-copy
+  upstairs_thermostat_guest_same_as_regular:
+    name: Upstairs thermostat guest mode same as regular
+    icon: mdi:content-copy
 
 # No initial value. An initial would reset the count on every restart.
 input_number:
@@ -207,6 +221,136 @@ input_number:
     unit_of_measurement: °F
     icon: mdi:snowflake
 
+  # Guest thermostat schedules.
+  downstairs_thermostat_guest_weekday_day_heat:
+    name: Downstairs thermostat guest weekday daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_guest_weekday_day_cool:
+    name: Downstairs thermostat guest weekday daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  downstairs_thermostat_guest_weekday_night_heat:
+    name: Downstairs thermostat guest weekday nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_guest_weekday_night_cool:
+    name: Downstairs thermostat guest weekday nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  downstairs_thermostat_guest_weekend_day_heat:
+    name: Downstairs thermostat guest weekend daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_guest_weekend_day_cool:
+    name: Downstairs thermostat guest weekend daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  downstairs_thermostat_guest_weekend_night_heat:
+    name: Downstairs thermostat guest weekend nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_guest_weekend_night_cool:
+    name: Downstairs thermostat guest weekend nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_guest_weekday_day_heat:
+    name: Upstairs thermostat guest weekday daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_guest_weekday_day_cool:
+    name: Upstairs thermostat guest weekday daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_guest_weekday_night_heat:
+    name: Upstairs thermostat guest weekday nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_guest_weekday_night_cool:
+    name: Upstairs thermostat guest weekday nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_guest_weekend_day_heat:
+    name: Upstairs thermostat guest weekend daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_guest_weekend_day_cool:
+    name: Upstairs thermostat guest weekend daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_guest_weekend_night_heat:
+    name: Upstairs thermostat guest weekend nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_guest_weekend_night_cool:
+    name: Upstairs thermostat guest weekend nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+
 input_datetime:
   elawn_last_mow:
     name: Elawn last mow
@@ -264,6 +408,58 @@ input_datetime:
     icon: mdi:clock-outline
   downstairs_thermostat_sunday_night_time:
     name: Downstairs thermostat Sunday nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+
+  # Guest thermostat schedules.
+  downstairs_thermostat_guest_weekday_day_time:
+    name: Downstairs thermostat guest weekday daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_guest_weekday_night_time:
+    name: Downstairs thermostat guest weekday nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_guest_weekend_day_time:
+    name: Downstairs thermostat guest weekend daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_guest_weekend_night_time:
+    name: Downstairs thermostat guest weekend nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_guest_sunday_night_time:
+    name: Downstairs thermostat guest Sunday nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_guest_weekday_day_time:
+    name: Upstairs thermostat guest weekday daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_guest_weekday_night_time:
+    name: Upstairs thermostat guest weekday nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_guest_weekend_day_time:
+    name: Upstairs thermostat guest weekend daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_guest_weekend_night_time:
+    name: Upstairs thermostat guest weekend nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_guest_sunday_night_time:
+    name: Upstairs thermostat guest Sunday nighttime time
     has_date: false
     has_time: true
     icon: mdi:clock-outline

@@ -4987,65 +4987,125 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Downstairs thermostat
+            heading: Daytime
             heading_style: title
-            icon: mdi:thermostat
-          - type: thermostat
-            entity: climate.family_room
-            name: Living room
-          - type: markdown
-            content: Temperatures are in °F. Changes save automatically and take effect at the next scheduled
-              time. Manual thermostat changes last until the next scheduled change.
-      - type: grid
-        cards:
-          - type: heading
-            heading: Weekdays (Monday–Friday)
-            heading_style: title
-            icon: mdi:calendar-week
+            icon: mdi:weather-sunny
           - type: entities
-            title: Daytime
+            title: Weekdays (Monday–Friday)
             entities:
               - entity: input_datetime.downstairs_thermostat_weekday_day_time
                 name: Start time
               - entity: input_number.downstairs_thermostat_weekday_day_heat
-                name: Heat to
+                name: Heat to (°F)
               - entity: input_number.downstairs_thermostat_weekday_day_cool
-                name: Cool above
+                name: Cool above (°F)
           - type: entities
-            title: Nighttime
-            entities:
-              - entity: input_datetime.downstairs_thermostat_weekday_night_time
-                name: Start time
-              - entity: input_number.downstairs_thermostat_weekday_night_heat
-                name: Heat to
-              - entity: input_number.downstairs_thermostat_weekday_night_cool
-                name: Cool above
-      - type: grid
-        cards:
-          - type: heading
-            heading: Weekends (Saturday–Sunday)
-            heading_style: title
-            icon: mdi:calendar-week
-          - type: entities
-            title: Daytime
+            title: Weekends (Saturday–Sunday)
             entities:
               - entity: input_datetime.downstairs_thermostat_weekend_day_time
                 name: Start time
               - entity: input_number.downstairs_thermostat_weekend_day_heat
-                name: Heat to
+                name: Heat to (°F)
               - entity: input_number.downstairs_thermostat_weekend_day_cool
-                name: Cool above
+                name: Cool above (°F)
+      - type: grid
+        cards:
+          - type: heading
+            heading: Nighttime
+            heading_style: title
+            icon: mdi:weather-night
           - type: entities
-            title: Nighttime
+            title: Weekdays (Monday–Friday)
+            entities:
+              - entity: input_datetime.downstairs_thermostat_weekday_night_time
+                name: Start time
+              - entity: input_number.downstairs_thermostat_weekday_night_heat
+                name: Heat to (°F)
+              - entity: input_number.downstairs_thermostat_weekday_night_cool
+                name: Cool above (°F)
+          - type: entities
+            title: Weekends (Saturday–Sunday)
             entities:
               - entity: input_datetime.downstairs_thermostat_weekend_night_time
                 name: Saturday start time
               - entity: input_datetime.downstairs_thermostat_sunday_night_time
                 name: Sunday start time
               - entity: input_number.downstairs_thermostat_weekend_night_heat
-                name: Heat to
+                name: Heat to (°F)
               - entity: input_number.downstairs_thermostat_weekend_night_cool
-                name: Cool above
+                name: Cool above (°F)
+      - type: grid
+        cards:
+          - type: heading
+            heading: Guest mode
+            heading_style: title
+            icon: mdi:account-group
+          - type: entities
+            entities:
+              - entity: input_boolean.guests_over
+                name: Guests Over
+                icon: mdi:account-group
+              - entity: input_boolean.downstairs_thermostat_guest_same_as_regular
+                name: Same as regular
+                icon: mdi:content-copy
+          - type: conditional
+            conditions:
+              - entity: input_boolean.downstairs_thermostat_guest_same_as_regular
+                state: 'on'
+            card:
+              type: markdown
+              content: While Guests Over is on, downstairs uses its regular daytime and nighttime schedule.
+                Turn off **Same as regular** to set a separate guest schedule.
+          - type: conditional
+            conditions:
+              - entity: input_boolean.downstairs_thermostat_guest_same_as_regular
+                state: 'off'
+            card:
+              type: vertical-stack
+              cards:
+                - type: markdown
+                  content: These times and temperatures are used only while Guests Over is on.
+                - type: entities
+                  title: Guest daytime – weekdays
+                  entities:
+                    - entity: input_datetime.downstairs_thermostat_guest_weekday_day_time
+                      name: Start time
+                    - entity: input_number.downstairs_thermostat_guest_weekday_day_heat
+                      name: Heat to (°F)
+                    - entity: input_number.downstairs_thermostat_guest_weekday_day_cool
+                      name: Cool above (°F)
+                - type: entities
+                  title: Guest daytime – weekends
+                  entities:
+                    - entity: input_datetime.downstairs_thermostat_guest_weekend_day_time
+                      name: Start time
+                    - entity: input_number.downstairs_thermostat_guest_weekend_day_heat
+                      name: Heat to (°F)
+                    - entity: input_number.downstairs_thermostat_guest_weekend_day_cool
+                      name: Cool above (°F)
+                - type: entities
+                  title: Guest nighttime – weekdays
+                  entities:
+                    - entity: input_datetime.downstairs_thermostat_guest_weekday_night_time
+                      name: Start time
+                    - entity: input_number.downstairs_thermostat_guest_weekday_night_heat
+                      name: Heat to (°F)
+                    - entity: input_number.downstairs_thermostat_guest_weekday_night_cool
+                      name: Cool above (°F)
+                - type: entities
+                  title: Guest nighttime – weekends
+                  entities:
+                    - entity: input_datetime.downstairs_thermostat_guest_weekend_night_time
+                      name: Saturday start time
+                    - entity: input_datetime.downstairs_thermostat_guest_sunday_night_time
+                      name: Sunday start time
+                    - entity: input_number.downstairs_thermostat_guest_weekend_night_heat
+                      name: Heat to (°F)
+                    - entity: input_number.downstairs_thermostat_guest_weekend_night_cool
+                      name: Cool above (°F)
+          - type: markdown
+            content: Schedule changes save automatically and apply at the next scheduled time. Turning Guests
+              Over on or off applies the selected guest or regular schedule.
   - title: Upstairs thermostat schedule
     path: upstairs-thermostat-schedule
     icon: mdi:calendar-clock
@@ -5057,68 +5117,142 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Upstairs thermostat
+            heading: Daytime
             heading_style: title
-            icon: mdi:thermostat
-          - type: thermostat
-            entity: climate.landing
-            name: Landing
-          - type: markdown
-            content: Temperatures are in °F. Changes save automatically and take effect at the next scheduled
-              time. Manual thermostat changes last until the next scheduled change. While Guests Over is
-              on, upstairs follows the downstairs thermostat.
-      - type: grid
-        cards:
-          - type: heading
-            heading: Weekdays (Monday–Friday)
-            heading_style: title
-            icon: mdi:calendar-week
+            icon: mdi:weather-sunny
           - type: entities
-            title: Daytime
+            title: Weekdays (Monday–Friday)
             entities:
               - entity: input_datetime.upstairs_thermostat_weekday_day_time
                 name: Start time
               - entity: input_number.upstairs_thermostat_weekday_day_heat
-                name: Heat to
+                name: Heat to (°F)
               - entity: input_number.upstairs_thermostat_weekday_day_cool
-                name: Cool above
+                name: Cool above (°F)
           - type: entities
-            title: Nighttime
+            title: Weekends (Saturday–Sunday)
+            entities:
+              - entity: input_boolean.upstairs_thermostat_weekend_enabled
+                name: Use weekend schedule
+              - entity: input_datetime.upstairs_thermostat_weekend_day_time
+                name: Start time
+              - entity: input_number.upstairs_thermostat_weekend_day_heat
+                name: Heat to (°F)
+              - entity: input_number.upstairs_thermostat_weekend_day_cool
+                name: Cool above (°F)
+          - type: conditional
+            conditions:
+              - entity: input_boolean.upstairs_thermostat_weekend_enabled
+                state: 'off'
+            card:
+              type: markdown
+              content: The upstairs weekend schedule is off. Upstairs stays at its Friday nighttime setting
+                until Monday morning. Turning on **Use weekend schedule** enables both weekend daytime and
+                nighttime changes.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Nighttime
+            heading_style: title
+            icon: mdi:weather-night
+          - type: entities
+            title: Weekdays (Monday–Friday)
             entities:
               - entity: input_datetime.upstairs_thermostat_weekday_night_time
                 name: Start time
               - entity: input_number.upstairs_thermostat_weekday_night_heat
-                name: Heat to
+                name: Heat to (°F)
               - entity: input_number.upstairs_thermostat_weekday_night_cool
-                name: Cool above
-      - type: grid
-        cards:
-          - type: heading
-            heading: Weekends (Saturday–Sunday)
-            heading_style: title
-            icon: mdi:calendar-week
+                name: Cool above (°F)
           - type: entities
+            title: Weekends (Saturday–Sunday)
             entities:
               - entity: input_boolean.upstairs_thermostat_weekend_enabled
                 name: Use weekend schedule
-          - type: markdown
-            content: When this is off, upstairs stays at its Friday nighttime setting over the weekend until
-              Monday morning. Turn it on to use the weekend times and temperatures below.
-          - type: entities
-            title: Daytime
-            entities:
-              - entity: input_datetime.upstairs_thermostat_weekend_day_time
-                name: Start time
-              - entity: input_number.upstairs_thermostat_weekend_day_heat
-                name: Heat to
-              - entity: input_number.upstairs_thermostat_weekend_day_cool
-                name: Cool above
-          - type: entities
-            title: Nighttime
-            entities:
               - entity: input_datetime.upstairs_thermostat_weekend_night_time
                 name: Start time
               - entity: input_number.upstairs_thermostat_weekend_night_heat
-                name: Heat to
+                name: Heat to (°F)
               - entity: input_number.upstairs_thermostat_weekend_night_cool
-                name: Cool above
+                name: Cool above (°F)
+          - type: conditional
+            conditions:
+              - entity: input_boolean.upstairs_thermostat_weekend_enabled
+                state: 'off'
+            card:
+              type: markdown
+              content: The upstairs weekend schedule is off. Upstairs stays at its Friday nighttime setting
+                until Monday morning. Turning on **Use weekend schedule** enables both weekend daytime and
+                nighttime changes.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Guest mode
+            heading_style: title
+            icon: mdi:account-group
+          - type: entities
+            entities:
+              - entity: input_boolean.guests_over
+                name: Guests Over
+                icon: mdi:account-group
+              - entity: input_boolean.upstairs_thermostat_guest_same_as_regular
+                name: Same as regular
+                icon: mdi:content-copy
+          - type: conditional
+            conditions:
+              - entity: input_boolean.upstairs_thermostat_guest_same_as_regular
+                state: 'on'
+            card:
+              type: markdown
+              content: While Guests Over is on, upstairs uses its regular daytime and nighttime schedule.
+                Turn off **Same as regular** to set a separate guest schedule.
+          - type: conditional
+            conditions:
+              - entity: input_boolean.upstairs_thermostat_guest_same_as_regular
+                state: 'off'
+            card:
+              type: vertical-stack
+              cards:
+                - type: markdown
+                  content: These times and temperatures are used only while Guests Over is on.
+                - type: entities
+                  title: Guest daytime – weekdays
+                  entities:
+                    - entity: input_datetime.upstairs_thermostat_guest_weekday_day_time
+                      name: Start time
+                    - entity: input_number.upstairs_thermostat_guest_weekday_day_heat
+                      name: Heat to (°F)
+                    - entity: input_number.upstairs_thermostat_guest_weekday_day_cool
+                      name: Cool above (°F)
+                - type: entities
+                  title: Guest daytime – weekends
+                  entities:
+                    - entity: input_datetime.upstairs_thermostat_guest_weekend_day_time
+                      name: Start time
+                    - entity: input_number.upstairs_thermostat_guest_weekend_day_heat
+                      name: Heat to (°F)
+                    - entity: input_number.upstairs_thermostat_guest_weekend_day_cool
+                      name: Cool above (°F)
+                - type: entities
+                  title: Guest nighttime – weekdays
+                  entities:
+                    - entity: input_datetime.upstairs_thermostat_guest_weekday_night_time
+                      name: Start time
+                    - entity: input_number.upstairs_thermostat_guest_weekday_night_heat
+                      name: Heat to (°F)
+                    - entity: input_number.upstairs_thermostat_guest_weekday_night_cool
+                      name: Cool above (°F)
+                - type: entities
+                  title: Guest nighttime – weekends
+                  entities:
+                    - entity: input_datetime.upstairs_thermostat_guest_weekend_night_time
+                      name: Saturday start time
+                    - entity: input_datetime.upstairs_thermostat_guest_sunday_night_time
+                      name: Sunday start time
+                    - entity: input_number.upstairs_thermostat_guest_weekend_night_heat
+                      name: Heat to (°F)
+                    - entity: input_number.upstairs_thermostat_guest_weekend_night_cool
+                      name: Cool above (°F)
+          - type: markdown
+            content: Schedule changes save automatically and apply at the next scheduled time. Turning Guests
+              Over on or off applies the selected guest or regular schedule.
