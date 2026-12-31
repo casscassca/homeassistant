@@ -469,6 +469,14 @@ views:
               rows: 3
           - type: tile
             entity: climate.family_room
+            tap_action:
+              action: navigate
+              navigation_path: /home-view/downstairs-thermostat-schedule
+            icon_tap_action:
+              action: navigate
+              navigation_path: /home-view/downstairs-thermostat-schedule
+            hold_action:
+              action: more-info
             name: Living room
             state_content:
               - state
@@ -481,6 +489,14 @@ views:
               rows: 3
           - type: tile
             entity: climate.landing
+            tap_action:
+              action: navigate
+              navigation_path: /home-view/upstairs-thermostat-schedule
+            icon_tap_action:
+              action: navigate
+              navigation_path: /home-view/upstairs-thermostat-schedule
+            hold_action:
+              action: more-info
             name: Landing
             state_content:
               - state
@@ -2412,6 +2428,14 @@ views:
         icon: mdi:thermostat
       - type: tile
         entity: climate.family_room
+        tap_action:
+          action: navigate
+          navigation_path: /home-view/downstairs-thermostat-schedule
+        icon_tap_action:
+          action: navigate
+          navigation_path: /home-view/downstairs-thermostat-schedule
+        hold_action:
+          action: more-info
         name: Family room
         state_content:
         - state
@@ -4386,6 +4410,14 @@ views:
         icon: mdi:thermostat
       - type: tile
         entity: climate.landing
+        tap_action:
+          action: navigate
+          navigation_path: /home-view/upstairs-thermostat-schedule
+        icon_tap_action:
+          action: navigate
+          navigation_path: /home-view/upstairs-thermostat-schedule
+        hold_action:
+          action: more-info
         name: Landing
         state_content:
         - state
@@ -4944,3 +4976,149 @@ views:
         - entity: input_select.permanent_outdoor_lights_preset
           name: Preset
           icon: mdi:string-lights
+  - title: Downstairs thermostat schedule
+    path: downstairs-thermostat-schedule
+    icon: mdi:calendar-clock
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Downstairs thermostat
+            heading_style: title
+            icon: mdi:thermostat
+          - type: thermostat
+            entity: climate.family_room
+            name: Living room
+          - type: markdown
+            content: Temperatures are in °F. Changes save automatically and take effect at the next scheduled
+              time. Manual thermostat changes last until the next scheduled change.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Weekdays (Monday–Friday)
+            heading_style: title
+            icon: mdi:calendar-week
+          - type: entities
+            title: Daytime
+            entities:
+              - entity: input_datetime.downstairs_thermostat_weekday_day_time
+                name: Start time
+              - entity: input_number.downstairs_thermostat_weekday_day_heat
+                name: Heat to
+              - entity: input_number.downstairs_thermostat_weekday_day_cool
+                name: Cool above
+          - type: entities
+            title: Nighttime
+            entities:
+              - entity: input_datetime.downstairs_thermostat_weekday_night_time
+                name: Start time
+              - entity: input_number.downstairs_thermostat_weekday_night_heat
+                name: Heat to
+              - entity: input_number.downstairs_thermostat_weekday_night_cool
+                name: Cool above
+      - type: grid
+        cards:
+          - type: heading
+            heading: Weekends (Saturday–Sunday)
+            heading_style: title
+            icon: mdi:calendar-week
+          - type: entities
+            title: Daytime
+            entities:
+              - entity: input_datetime.downstairs_thermostat_weekend_day_time
+                name: Start time
+              - entity: input_number.downstairs_thermostat_weekend_day_heat
+                name: Heat to
+              - entity: input_number.downstairs_thermostat_weekend_day_cool
+                name: Cool above
+          - type: entities
+            title: Nighttime
+            entities:
+              - entity: input_datetime.downstairs_thermostat_weekend_night_time
+                name: Saturday start time
+              - entity: input_datetime.downstairs_thermostat_sunday_night_time
+                name: Sunday start time
+              - entity: input_number.downstairs_thermostat_weekend_night_heat
+                name: Heat to
+              - entity: input_number.downstairs_thermostat_weekend_night_cool
+                name: Cool above
+  - title: Upstairs thermostat schedule
+    path: upstairs-thermostat-schedule
+    icon: mdi:calendar-clock
+    subview: true
+    back_path: /home-view/home
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Upstairs thermostat
+            heading_style: title
+            icon: mdi:thermostat
+          - type: thermostat
+            entity: climate.landing
+            name: Landing
+          - type: markdown
+            content: Temperatures are in °F. Changes save automatically and take effect at the next scheduled
+              time. Manual thermostat changes last until the next scheduled change. While Guests Over is
+              on, upstairs follows the downstairs thermostat.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Weekdays (Monday–Friday)
+            heading_style: title
+            icon: mdi:calendar-week
+          - type: entities
+            title: Daytime
+            entities:
+              - entity: input_datetime.upstairs_thermostat_weekday_day_time
+                name: Start time
+              - entity: input_number.upstairs_thermostat_weekday_day_heat
+                name: Heat to
+              - entity: input_number.upstairs_thermostat_weekday_day_cool
+                name: Cool above
+          - type: entities
+            title: Nighttime
+            entities:
+              - entity: input_datetime.upstairs_thermostat_weekday_night_time
+                name: Start time
+              - entity: input_number.upstairs_thermostat_weekday_night_heat
+                name: Heat to
+              - entity: input_number.upstairs_thermostat_weekday_night_cool
+                name: Cool above
+      - type: grid
+        cards:
+          - type: heading
+            heading: Weekends (Saturday–Sunday)
+            heading_style: title
+            icon: mdi:calendar-week
+          - type: entities
+            entities:
+              - entity: input_boolean.upstairs_thermostat_weekend_enabled
+                name: Use weekend schedule
+          - type: markdown
+            content: When this is off, upstairs stays at its Friday nighttime setting over the weekend until
+              Monday morning. Turn it on to use the weekend times and temperatures below.
+          - type: entities
+            title: Daytime
+            entities:
+              - entity: input_datetime.upstairs_thermostat_weekend_day_time
+                name: Start time
+              - entity: input_number.upstairs_thermostat_weekend_day_heat
+                name: Heat to
+              - entity: input_number.upstairs_thermostat_weekend_day_cool
+                name: Cool above
+          - type: entities
+            title: Nighttime
+            entities:
+              - entity: input_datetime.upstairs_thermostat_weekend_night_time
+                name: Start time
+              - entity: input_number.upstairs_thermostat_weekend_night_heat
+                name: Heat to
+              - entity: input_number.upstairs_thermostat_weekend_night_cool
+                name: Cool above

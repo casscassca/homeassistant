@@ -35,6 +35,12 @@ input_text:
     max: 32
     min: 0
 
+  # Thermostat schedules. Initial values are set once by thermostat_schedule_initialize.
+  thermostat_schedule_initialized:
+    name: Thermostat schedule initialized
+    max: 16
+    min: 0
+
 # No initial value. An initial would turn this off again on every restart.
 input_boolean:
   elawn_mow_due:
@@ -46,6 +52,11 @@ input_boolean:
   elawn_winter_pause:
     name: Winter mode
     icon: mdi:snowflake
+
+  # Thermostat schedules. Initial values are set once by thermostat_schedule_initialize.
+  upstairs_thermostat_weekend_enabled:
+    name: Upstairs thermostat weekend schedule enabled
+    icon: mdi:calendar-weekend
 
 # No initial value. An initial would reset the count on every restart.
 input_number:
@@ -66,6 +77,136 @@ input_number:
     step: 1
     icon: mdi:weather-sunny
 
+  # Thermostat schedules. Initial values are set once by thermostat_schedule_initialize.
+  downstairs_thermostat_weekday_day_heat:
+    name: Downstairs thermostat weekday daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_weekday_day_cool:
+    name: Downstairs thermostat weekday daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  downstairs_thermostat_weekday_night_heat:
+    name: Downstairs thermostat weekday nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_weekday_night_cool:
+    name: Downstairs thermostat weekday nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  downstairs_thermostat_weekend_day_heat:
+    name: Downstairs thermostat weekend daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_weekend_day_cool:
+    name: Downstairs thermostat weekend daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  downstairs_thermostat_weekend_night_heat:
+    name: Downstairs thermostat weekend nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  downstairs_thermostat_weekend_night_cool:
+    name: Downstairs thermostat weekend nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_weekday_day_heat:
+    name: Upstairs thermostat weekday daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_weekday_day_cool:
+    name: Upstairs thermostat weekday daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_weekday_night_heat:
+    name: Upstairs thermostat weekday nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_weekday_night_cool:
+    name: Upstairs thermostat weekday nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_weekend_day_heat:
+    name: Upstairs thermostat weekend daytime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_weekend_day_cool:
+    name: Upstairs thermostat weekend daytime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+  upstairs_thermostat_weekend_night_heat:
+    name: Upstairs thermostat weekend nighttime heat to
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:fire
+  upstairs_thermostat_weekend_night_cool:
+    name: Upstairs thermostat weekend nighttime cool above
+    min: 50
+    max: 90
+    step: 1
+    mode: box
+    unit_of_measurement: °F
+    icon: mdi:snowflake
+
 input_datetime:
   elawn_last_mow:
     name: Elawn last mow
@@ -79,6 +220,53 @@ input_datetime:
     has_date: true
     has_time: true
     icon: mdi:snowflake
+
+  # Thermostat schedules. Initial values are set once by thermostat_schedule_initialize.
+  downstairs_thermostat_weekday_day_time:
+    name: Downstairs thermostat weekday daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_weekday_night_time:
+    name: Downstairs thermostat weekday nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_weekend_day_time:
+    name: Downstairs thermostat weekend daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_weekend_night_time:
+    name: Downstairs thermostat weekend nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_weekday_day_time:
+    name: Upstairs thermostat weekday daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_weekday_night_time:
+    name: Upstairs thermostat weekday nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_weekend_day_time:
+    name: Upstairs thermostat weekend daytime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  upstairs_thermostat_weekend_night_time:
+    name: Upstairs thermostat weekend nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+  downstairs_thermostat_sunday_night_time:
+    name: Downstairs thermostat Sunday nighttime time
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
 
 # Load frontend themes from the themes folder
 frontend:
