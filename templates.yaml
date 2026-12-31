@@ -431,3 +431,54 @@
           {% set ce = config_entry_id('binary_sensor.dining_room_petsafe_freshfeed_connected') %}
           {% set st = config_entry_attr(ce, 'state') if ce is not none else none %}
           {{ (st.value if st.value is defined else st) if st is not none else 'none' }}
+
+# One stored total per completed day, including repeated totals and zero days.
+- sensor:
+  - name: Cass phone notifications 7-day average
+    unique_id: cass_phone_notifications_7_day_average
+    icon: mdi:bell-chart-outline
+    unit_of_measurement: notifications
+    state_class: measurement
+    availability: |-
+      {%- set raw = states('input_text.cass_phone_notifications_history') -%}
+      {%- set today = now().strftime('%Y-%m-%d') -%}
+      {%- set has_today = (today ~ ':') in raw -%}
+      {%- set end = now().date() if has_today else now().date() - timedelta(days=1) -%}
+      {%- set start = (end - timedelta(days=6)).strftime('%Y-%m-%d') -%}
+      {%- set ns = namespace(values=[]) -%}
+      {%- for entry in raw.split(',') -%}
+        {%- set p = entry.split(':') -%}
+        {%- if p | count == 2 and is_number(p[1]) and start <= p[0] <= end.strftime('%Y-%m-%d') -%}
+          {%- set ns.values = ns.values + [p[1] | int(0)] -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ ns.values | count > 0 }}
+    state: |-
+      {%- set raw = states('input_text.cass_phone_notifications_history') -%}
+      {%- set today = now().strftime('%Y-%m-%d') -%}
+      {%- set has_today = (today ~ ':') in raw -%}
+      {%- set end = now().date() if has_today else now().date() - timedelta(days=1) -%}
+      {%- set start = (end - timedelta(days=6)).strftime('%Y-%m-%d') -%}
+      {%- set ns = namespace(values=[]) -%}
+      {%- for entry in raw.split(',') -%}
+        {%- set p = entry.split(':') -%}
+        {%- if p | count == 2 and is_number(p[1]) and start <= p[0] <= end.strftime('%Y-%m-%d') -%}
+          {%- set ns.values = ns.values + [p[1] | int(0)] -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {{ ((ns.values | sum) / (ns.values | count)) | round(1) if ns.values | count > 0 else 0 }}
+    attributes:
+      days_included: |-
+        {%- set raw = states('input_text.cass_phone_notifications_history') -%}
+        {%- set today = now().strftime('%Y-%m-%d') -%}
+        {%- set has_today = (today ~ ':') in raw -%}
+        {%- set end = now().date() if has_today else now().date() - timedelta(days=1) -%}
+        {%- set start = (end - timedelta(days=6)).strftime('%Y-%m-%d') -%}
+        {%- set ns = namespace(values=[]) -%}
+        {%- for entry in raw.split(',') -%}
+          {%- set p = entry.split(':') -%}
+          {%- if p | count == 2 and is_number(p[1]) and start <= p[0] <= end.strftime('%Y-%m-%d') -%}
+            {%- set ns.values = ns.values + [p[1] | int(0)] -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {{ ns.values | count }}

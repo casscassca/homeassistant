@@ -7,6 +7,17 @@ homeassistant:
 default_config:
 
 input_text:
+  # No initial values: keep the day and history across restarts.
+  cass_phone_notifications_day:
+    name: Cassie's phone notifications current day
+    icon: mdi:calendar-today
+    min: 0
+    max: 10
+  cass_phone_notifications_history:
+    name: Cassie's phone notifications daily history
+    icon: mdi:history
+    min: 0
+    max: 255
   petlibro_email:
     name: Petlibro email
     initial: !secret petlibro_email
@@ -38,6 +49,14 @@ input_boolean:
 
 # No initial value. An initial would reset the count on every restart.
 input_number:
+  cass_phone_notifications_daily_total:
+    name: Cassie's phone notifications daily total
+    min: 0
+    max: 10000
+    step: 1
+    mode: box
+    unit_of_measurement: notifications
+    icon: mdi:bell-check-outline
   elawn_warm_days:
     name: Elawn warm days
     # Consecutive days with a forecast high of at least 65 degrees while
@@ -94,6 +113,15 @@ lovelace:
       icon: mdi:cctv
       show_in_sidebar: true
       filename: dashboards/security.yaml
+
+counter:
+  cass_phone_notifications_today:
+    name: Cassie's phone notifications today
+    icon: mdi:bell-ring-outline
+    initial: 0
+    minimum: 0
+    step: 1
+    restore: true
 
 automation: !include automations.yaml
 script: !include scripts.yaml
